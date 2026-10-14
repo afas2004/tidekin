@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08181a">
-<title>Tidekin Online Test</title>
+<title>Tidekin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 :root{
   --bg:#e9f3f1; --card:#ffffff; --fg:#0f2e2c; --muted:#557370; --line:#d3e4e1;
-  --accent:#0d8a80; --accent-ink:#ffffff; --coral:#e2603f; --ok:#23915a; --warn:#b97c0c; --bad:#c2412d;
+  --accent:#0d8a80; --accent-ink:#ffffff; --coral:#e2603f; --ok:#23915a; --warn:#b97c0c; --bad:#c2412d; --gold:#d79b00;
   --chip:#dcefec; --shadow:0 1px 2px rgba(15,46,44,.08),0 6px 20px rgba(15,46,44,.06); --scrim:rgba(4,22,28,.55);
   --display:"Baloo 2",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -19,151 +19,155 @@
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#08181a; --card:#10272a; --fg:#dcefec; --muted:#8eaaa7; --line:#1e3a3d;
-  --accent:#38c4b6; --accent-ink:#04211e; --coral:#ff8b6b; --ok:#4fcf8a; --warn:#e8b23c; --bad:#ff7a63;
+  --accent:#38c4b6; --accent-ink:#04211e; --coral:#ff8b6b; --ok:#4fcf8a; --warn:#e8b23c; --bad:#ff7a63; --gold:#ffcf4d;
   --chip:#163437; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --scrim:rgba(0,0,0,.6); color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:16px;line-height:1.4;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1080px;margin:0 auto;padding-block:12px 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{grid-column:2;grid-row:2/span 3}}
-header.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:8px}
-.brand b{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
-.brand span{font-size:.95rem;color:var(--muted);font-weight:500}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--chip);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;min-height:32px}
+body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:16px;line-height:1.35;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1100px;margin:0 auto;padding-block:8px 32px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:920px){.wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}.side{grid-column:2;grid-row:1/span 4}}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--chip);font-weight:700;font-size:.82rem;min-height:30px;white-space:nowrap}
 .chip.keeper{background:var(--coral);color:#fff}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--bad)}
 .dot.on{background:var(--ok)}
-.main{display:grid;gap:12px;min-width:0}
-.players{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.players::-webkit-scrollbar{display:none}
-.pl{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);white-space:nowrap;flex:none;font-weight:600;font-size:.92rem;border:0;color:var(--fg);font-family:var(--display);min-height:40px}
-.pl i{width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800;font-size:.9rem}
-.pl small{color:var(--muted);font-weight:500}
-button.pl{cursor:pointer}
-.poolWrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#0c3d4c;aspect-ratio:3/2;max-width:100%;touch-action:manipulation}
-canvas#pool{display:block;width:100%;height:100%;cursor:crosshair}
-.hud{position:absolute;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-family:var(--mono);font-size:.8rem;color:#eafffb;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.hud .big{font-size:1.05rem;font-weight:600}
-.veil{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(4,22,28,.62);color:#eafffb;font-weight:700;font-size:1.1rem;backdrop-filter:blur(2px)}
-.veil small{display:block;font-weight:500;font-size:.88rem;opacity:.85;margin-top:4px}
-.tools{display:grid;gap:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.seg,.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);padding:5px;border-radius:14px;box-shadow:var(--shadow);flex:1 1 260px}
-.seg button,.sp button{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:700 .98rem var(--display);cursor:pointer;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:6px}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.sp button[aria-pressed="true"]{background:var(--chip);outline:2px solid var(--accent)}
-.sp button .em{font-size:1.3rem}
+.stats{display:grid;grid-template-columns:repeat(3,auto) minmax(0,1fr);gap:6px;align-items:center}
+.stat{display:flex;align-items:center;gap:4px;background:var(--card);box-shadow:var(--shadow);border-radius:12px;padding:4px 10px;font-weight:800;font-size:1rem;min-height:36px;font-variant-numeric:tabular-nums}
+.meters{display:grid;gap:4px;background:var(--card);box-shadow:var(--shadow);border-radius:12px;padding:6px 10px;min-width:0}
+.meter{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;font-size:.72rem;font-weight:700;color:var(--muted)}
+.track{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar{height:100%;border-radius:4px;background:var(--ok);transition:width .4s}
+.bar.bloom{background:#7cbf45}
+.bar.warn{background:var(--warn)} .bar.bad{background:var(--bad)}
+.poolWrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#0c3d4c;aspect-ratio:3/2;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#pool{display:block;width:100%;height:100%}
+.zl{position:absolute;bottom:6px;font-size:.66rem;font-weight:700;color:rgba(255,255,255,.75);pointer-events:none;letter-spacing:.04em;text-transform:uppercase}
+.veil{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(4,22,28,.66);color:#eafffb;backdrop-filter:blur(2px)}
+.veil b{font-size:1.15rem;display:block}.veil small{opacity:.85;font-size:.88rem}
+.tip{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px;align-items:center;background:rgba(6,30,34,.9);color:#eafffb;border-radius:12px;padding:8px 10px;font-size:.88rem}
+.tip span{flex:1}
+.tip button{min-height:36px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:800 .9rem var(--display);padding:0 12px}
+.hatch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);color:var(--fg);border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4);min-width:240px;max-width:90%;text-align:center}
+.hatch h3{margin:0 0 8px;font-size:1.05rem}
+.hatch ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tier{display:grid;gap:2px;justify-items:center;padding:8px 10px;border-radius:12px;background:var(--chip);cursor:pointer;min-width:70px}
+.tier span{font-size:1.6rem}.tier b{font-size:.8rem;text-transform:capitalize}
+.tier.t1{outline:2px solid var(--ok)} .tier.t2{outline:2px solid #6c7bff} .tier.t3{outline:3px solid var(--gold);background:rgba(255,207,77,.18)}
+#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:var(--card);padding:5px;border-radius:14px;box-shadow:var(--shadow)}
+#tools button,#eggSp button,.buy{min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--fg);font:700 .82rem var(--display);cursor:pointer;display:grid;place-items:center;gap:0;line-height:1.1;padding:2px}
+#tools button .em{font-size:1.35rem}
+#tools button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.sub{display:flex;gap:6px;flex-wrap:wrap}
+#eggSp{display:flex;gap:6px;flex:1 1 200px}
+#eggSp button{background:var(--card);box-shadow:var(--shadow);flex:1;font-size:.95rem;min-height:44px}
+#eggSp button[aria-pressed="true"]{outline:2px solid var(--accent)}
+.buy{background:var(--card);box-shadow:var(--shadow);flex:1 1 150px;font-size:.92rem;min-height:44px}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:active:not(:disabled){transform:scale(.97)}
-.hint{margin:0;color:var(--muted);font-size:.92rem}
-.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
-.card h2{margin:0 0 8px;font-size:1.05rem;font-weight:800;letter-spacing:.02em}
-.side{display:grid;gap:14px;min-width:0}
-ol.proof{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-ol.proof li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
-.st{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#fff;background:var(--muted);margin-top:2px}
-.st.ok{background:var(--ok)} .st.wait{background:var(--warn)} .st.bad{background:var(--bad)}
-.proof b{font-weight:700;font-size:.95rem}
-.proof .v{display:block;font-family:var(--mono);font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
-table.board{width:100%;border-collapse:collapse;font-size:.92rem}
-.board th{text-align:left;font-weight:600;color:var(--muted);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 4px 6px}
-.board td{padding:6px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.board td.n{text-align:right;font-family:var(--mono);font-size:.85rem}
-.board th.n{text-align:right}
+.hint{margin:0;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.card h2{margin:0 0 6px;font-size:1rem;font-weight:800}
+.side{display:grid;gap:10px;min-width:0}
+.acard{display:grid;gap:6px}
+.acard header{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.acard h3{margin:0;font-size:1.1rem}.acard p{margin:0;color:var(--muted);font-size:.85rem}
+.gene{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;font-size:.85rem}
+.gene i,.energy{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.gene b,.energy b{display:block;height:100%;background:var(--accent);border-radius:4px}
+.gene b.top{background:var(--gold)}
+.x{min-width:40px;min-height:40px;border:0;border-radius:10px;background:var(--chip);color:var(--fg);font:800 1rem var(--display);cursor:pointer}
+table.board{width:100%;border-collapse:collapse;font-size:.9rem}
+.board th{text-align:left;font-weight:700;color:var(--muted);font-size:.74rem;padding:2px 4px 6px}
+.board td{padding:6px 4px;border-top:1px solid var(--line)}
+.board .n{text-align:right;font-family:var(--mono);font-size:.84rem;font-variant-numeric:tabular-nums}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
-ul.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:280px;overflow:auto}
-ul.log li{font-size:.9rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
-ul.log time{font-family:var(--mono);font-size:.74rem;color:var(--muted);padding-top:2px;white-space:nowrap}
-.how ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:.92rem}
-.how p{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
-.btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.ghost{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:700 .9rem var(--display);cursor:pointer}
-.ghost.danger{border-color:var(--bad);color:var(--bad)}
-.banner{grid-column:1/-1;background:var(--chip);border-radius:12px;padding:10px 14px;font-size:.92rem}
+ul.log{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:240px;overflow:auto}
+ul.log li{font-size:.86rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+ul.log time{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding-top:2px;white-space:nowrap}
+details.card summary{font-weight:800;cursor:pointer;min-height:28px}
+ol.proof{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+ol.proof li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.st{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff;background:var(--muted);margin-top:2px}
+.st.ok{background:var(--ok)} .st.wait{background:var(--warn)} .st.bad{background:var(--bad)}
+.proof b{font-size:.9rem}.proof .v{display:block;font-family:var(--mono);font-size:.74rem;color:var(--muted);overflow-wrap:anywhere}
+.how p{margin:0 0 6px;font-size:.88rem}
+.ghost{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--bad);background:transparent;color:var(--bad);font:700 .9rem var(--display);cursor:pointer}
 .modal{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:16px;z-index:10}
-.modal form{background:var(--card);border-radius:18px;padding:20px;width:min(380px,100%);display:grid;gap:12px;box-shadow:var(--shadow)}
-.modal h2{margin:0;font-size:1.35rem;font-weight:800}
-.modal p{margin:0;color:var(--muted);font-size:.92rem}
+.modal form{background:var(--card);border-radius:18px;padding:18px;width:min(440px,100%);display:grid;gap:12px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+.modal h2{margin:0;font-size:1.3rem;font-weight:800}.modal p{margin:0;color:var(--muted);font-size:.9rem}
 .modal input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:600 1.1rem var(--display);padding:0 14px;width:100%}
-.modal input:focus{outline:2px solid var(--accent);border-color:transparent}
+.spGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spCard{display:grid;gap:2px;justify-items:start;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);padding:10px;font-family:var(--display);cursor:pointer;min-height:110px}
+.spCard .em{font-size:1.8rem}.spCard b{font-size:1rem}.spCard small{color:var(--muted);font-size:.78rem;line-height:1.25}
+.spCard[aria-pressed="true"]{border-color:var(--accent);outline:2px solid var(--accent)}
 .primary{min-height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:800 1.05rem var(--display);cursor:pointer}
-#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:.9rem;max-width:calc(100% - 32px);box-shadow:var(--shadow);z-index:11}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:.9rem;max-width:calc(100% - 32px);box-shadow:var(--shadow);z-index:11;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="brand"><b>Tidekin</b><span>online test · one shared pool</span></div>
-    <div class="row" style="align-items:center">
-      <span class="dot" id="netDot" title="Server connection"></span>
-      <span class="chip" id="roleChip">Connecting…</span>
-    </div>
-  </header>
-  <div class="banner" id="banner" hidden></div>
-
-  <div class="main">
-    <div class="players" id="players"></div>
-    <div class="poolWrap" id="poolWrap">
-      <canvas id="pool" aria-label="Shared tidepool"></canvas>
-      <div class="hud"><span class="big" id="clock">Day 1 · 06:00</span><span id="tickTxt">tick 0</span></div>
-      <div class="veil" id="veil"><div>Connecting…<small>Reaching the pool server</small></div></div>
-    </div>
-    <div class="tools">
-      <div class="row">
-        <div class="seg" role="group" aria-label="Tap mode">
-          <button data-mode="rel" aria-pressed="true">🫧 Release</button>
-          <button data-mode="food" aria-pressed="false">🌿 Food</button>
-          <button data-mode="ping" aria-pressed="false">📍 Ping</button>
-        </div>
-        <div class="sp" id="spPick" role="group" aria-label="Species">
-          <button data-sp="0" aria-pressed="true"><span class="em">🦀</span>Crab</button>
-          <button data-sp="1" aria-pressed="false"><span class="em">🦐</span>Shrimp</button>
-          <button data-sp="2" aria-pressed="false"><span class="em">🐌</span>Snail</button>
-        </div>
+  <div class="main" style="display:grid;gap:8px;min-width:0">
+    <header class="top">
+      <span class="brand">Tidekin</span>
+      <div class="row"><span class="chip" id="clock">☀️ Day 1 · 06:00</span><span class="chip" id="tide">🌊</span><span class="dot" id="netDot"></span><span class="chip" id="roleChip">Connecting…</span></div>
+    </header>
+    <div class="stats">
+      <span class="stat" title="Egg cases">🥚 <span id="cases">–</span></span>
+      <span class="stat" title="Shells">🐚 <span id="shells">–</span></span>
+      <span class="stat" title="Score">⭐ <span id="score">–</span></span>
+      <div class="meters">
+        <div class="meter"><span>Oxygen</span><div class="track"><div class="bar" id="oxyBar" style="width:100%"></div></div></div>
+        <div class="meter"><span>Bloom</span><div class="track"><div class="bar bloom" id="bloomBar" style="width:0%"></div></div></div>
       </div>
-      <p class="hint" id="hint"></p>
     </div>
-    <section class="card">
-      <h2>Leaderboard</h2>
-      <table class="board" id="board"></table>
+    <div class="poolWrap" id="poolWrap">
+      <canvas id="pool" aria-label="The shared tidepool"></canvas>
+      <span class="zl" style="left:2%">Crevice</span><span class="zl" style="left:38%">Shallows</span><span class="zl" style="right:3%">Surf</span>
+      <div class="tip" id="tip" hidden><span></span><button type="button" id="tipOk">Got it</button></div>
+      <div class="hatch" id="hatch" hidden><h3 id="hatchTitle"></h3><ul id="hatchList"></ul></div>
+      <div class="veil" id="veil"><div><b>Connecting…</b><small>Reaching the pool</small></div></div>
+    </div>
+    <div id="tools" role="group" aria-label="Tools">
+      <button data-tool="look" aria-pressed="true"><span class="em">🔍</span>Look</button>
+      <button data-tool="egg" aria-pressed="false"><span class="em">🥚</span>Egg</button>
+      <button data-tool="flakes" aria-pressed="false"><span class="em">🌿</span>Flakes</button>
+      <button data-tool="bits" aria-pressed="false"><span class="em">🍖</span>Bits</button>
+      <button data-tool="call" aria-pressed="false"><span class="em">📣</span>Call</button>
+    </div>
+    <div class="sub"><div id="eggSp" hidden></div><button class="buy" id="buyBtn" type="button">Buy 🥚</button></div>
+    <p class="hint" id="hint"></p>
+    <section class="card acard" id="card" hidden>
+      <header><div><h3 id="cardTitle"></h3><p id="cardSub"></p></div><button class="x" id="cardClose" type="button" aria-label="Close">✕</button></header>
+      <div id="cardGenes" style="display:grid;gap:5px"></div>
+      <div class="gene"><span>Energy</span><span class="energy"><b id="cardEnergy"></b></span></div>
     </section>
   </div>
-
   <aside class="side">
-    <section class="card">
-      <h2>What this page proves</h2>
-      <ol class="proof" id="proof"></ol>
-    </section>
-    <section class="card">
-      <h2>Pool log</h2>
-      <ul class="log" id="log"></ul>
-    </section>
+    <section class="card"><h2>Leaderboard</h2><table class="board" id="board"></table></section>
+    <section class="card"><h2>Pool log</h2><ul class="log" id="log"></ul></section>
+    <details class="card" id="hood"><summary>Under the hood</summary><ol class="proof" id="proof"></ol></details>
     <section class="card how">
-      <h2>How to test it</h2>
-      <ol>
-        <li>Send this page's link to a friend, or open it on two devices. Everyone types a nickname and plays. No accounts.</li>
-        <li>Release a creature. The dashed ring counts down 0.8 s and it lands on every screen at the same tick.</li>
-        <li>Close the 👑 keeper's tab, or switch that phone to another app. Another player takes over in about a second.</li>
-        <li>Leave it empty and come back later. The pool waited, then fast-forwards up to 2 pool days.</li>
-      </ol>
-      <p>Tap your own name chip to change your nickname.</p>
-      <div class="btnRow" id="adminRow" hidden>
-        <button class="ghost danger" id="resetBtn">Reset pool</button>
-      </div>
+      <h2>How to play</h2>
+      <p>Drop egg cases with 🥚 and grow the biggest family. Every animal alive at sunrise scores ⭐. One egg case comes back each low tide; buy more with 🐚 from rocks, litter and gulls.</p>
+      <p>Feed, call and stir as much as you like. The pool pushes back: too much food blooms and suffocates everyone at night; stirring clouds the water.</p>
+      <div id="adminRow" hidden><button class="ghost" id="resetBtn" type="button">Reset pool</button></div>
     </section>
   </aside>
 </div>
 
-<div class="modal" id="nameModal" hidden>
-  <form id="nameForm">
-    <h2>Pick a nickname</h2>
-    <p>Your friends see this on the leaderboard and next to your cursor.</p>
-    <input id="nameInput" maxlength="16" autocomplete="nickname" placeholder="e.g. Fahmi" required>
-    <button class="primary" type="submit">Jump in</button>
-  </form>
-</div>
+<div class="modal" id="nameModal" hidden><form id="nameForm">
+  <h2>Pick a nickname</h2><p>Friends see it on the leaderboard and next to your finger.</p>
+  <input id="nameInput" maxlength="16" autocomplete="nickname" placeholder="e.g. Fahmi" required>
+  <button class="primary" type="submit">Next</button>
+</form></div>
+<div class="modal" id="foundModal" hidden><form id="foundForm">
+  <h2>Choose 2 founder species</h2><p>Your egg cases hatch these. Pick a pair that works together — or against your friends.</p>
+  <div class="spGrid" id="spGrid"></div>
+  <button class="primary" id="foundBtn" type="submit" disabled>Jump in</button>
+</form></div>
 <div id="toast" hidden></div>
 
 <script>/* Firebase JS SDK 12.19.0 (firebase-app-compat.js), Apache-2.0 */
@@ -189,177 +193,462 @@ ul.log time{font-family:var(--mono);font-size:.74rem;color:var(--muted);padding-
 </script>
 
 <script>
-
 "use strict";
 /* ============================================================
-   Deterministic pool simulation (shared by keeper and followers)
-   Only + - * / and Math.sqrt, Math.floor, Math.min/max are used,
-   so every browser computes bit-identical results.
+   Tidekin Slice 1 — deterministic pool simulation.
+   Every phone runs this and must get bit-identical results:
+   only + - * /, Math.sqrt, Math.floor, Math.min/max/abs and the
+   seeded sfc32 generator are used. No sin/cos/exp/pow here.
    ============================================================ */
-const W = 300, H = 200, DAY = 600, TICK_MS = 100, CP_EVERY = 50, CAP = 1200,
-      HANDOVER_GAP = 30000, LEASE_TTL = 8000, RENEW_MS = 2500, TRY_MS = 3000,
-      LEAD = 8, MAXCR = 90, OWNMAX = 14, WILDMAX = 18, CLOCK0 = 150;
+const W = 300, H = 200, TICK_MS = 100;
+const DAY = 12000, TIDE = 6000, CLOCK0 = 3000, TIDE0 = 1500;   // 1 pool day = 20 min; low tide every 10 min
+const MAXAN = 150, OWNMAX = 25, WILDMAX = 40, MAXFOOD = 220, CELL = 25, GC = 12, GR = 8;
 const SPEC = [
-  { n: "Crab",   e: "🦀", v: 0.55, burn: 0.050, sense: 45, maxE: 120, repE: 96, life: 2600, night: 0.8, r: 6 },
-  { n: "Shrimp", e: "🦐", v: 1.00, burn: 0.085, sense: 62, maxE: 90,  repE: 70, life: 1500, night: 1.0, r: 4.5 },
-  { n: "Snail",  e: "🐌", v: 0.30, burn: 0.022, sense: 30, maxE: 110, repE: 86, life: 3600, night: 1.0, r: 5 },
+  { n: "Snail",   e: "🐌", diet: [1, 0], prey: -1, v: 0.25, burn: 0.016, sense: 32, maxE: 100, life: 30000, mature: 900,  clutch: 2, r: 4.5, active: 0 },
+  { n: "Shrimp",  e: "🦐", diet: [1, 1], prey: -1, v: 0.85, burn: 0.050, sense: 55, maxE: 90,  life: 18000, mature: 600,  clutch: 3, r: 4,   active: 1 },
+  { n: "Crab",    e: "🦀", diet: [0, 1], prey: 0,  v: 0.48, burn: 0.040, sense: 46, maxE: 130, life: 36000, mature: 1200, clutch: 1, r: 6,   active: 0 },
+  { n: "Sculpin", e: "🐟", diet: [0, 1], prey: 1,  v: 0.75, burn: 0.052, sense: 62, maxE: 120, life: 30000, mature: 1200, clutch: 1, r: 6,   active: 1 },
 ];
-function rnd(S) { // sfc32, state lives in S.rng so it travels in checkpoints
+const FOOD_E = [20, 28];                 // algae flake, meat bit
+const GENES = ["size", "speed", "shell", "heat", "appetite"];
+const PATTERNS = ["plain", "spotted", "striped", "banded"];
+const TIERS = ["common", "uncommon", "rare", "shiny"];
+const ZONES = ["Rock crevice", "Sunny shallows", "Surf edge"];
+const SUNRISE = 2640, CASE_MAX = 3, CASE_HATCH = 100, ROCK_SETTLE = 1800, MURK_T = 300, CUR_T = 40;
+
+/* ---------- small deterministic helpers ---------- */
+function rnd(S) {
   const s = S.rng; let a = s[0], b = s[1], c = s[2], d = s[3];
   const t = (((a + b) | 0) + d) | 0; d = (d + 1) | 0;
   a = b ^ (b >>> 9); b = (c + (c << 3)) | 0; c = (c << 21) | (c >>> 11); c = (c + t) | 0;
   s[0] = a; s[1] = b; s[2] = c; s[3] = d; return (t >>> 0) / 4294967296;
 }
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const zoneOf = x => x < 80 ? 0 : x < 220 ? 1 : 2;
+function tideLevel(t) { const p = ((t + TIDE0) % TIDE) / TIDE, tri = p < 0.5 ? 1 - 2 * p : 2 * p - 1; return tri * tri * (3 - 2 * tri); } // 1 high, 0 low
+function dayPhase(t) { return ((t + CLOCK0) % DAY) / DAY; }
+function isNight(t) { const p = dayPhase(t); return p < 0.22 || p > 0.85; }
+function rockLayout(seed) {
+  const T = { rng: [seed ^ 0x2545f491, 0x9E3779B9 | 0, 77, 1234567] }; for (let i = 0; i < 12; i++) rnd(T);
+  const out = [], zx = [[10, 70], [95, 205], [228, 290]], counts = [5, 4, 3];
+  for (let z = 0; z < 3; z++) for (let i = 0; i < counts[z]; i++)
+    out.push({ x: zx[z][0] + rnd(T) * (zx[z][1] - zx[z][0]), y: 18 + rnd(T) * (H - 36), r: 7 + rnd(T) * 5 });
+  return out;
+}
+
+/* ---------- genes ---------- */
+function randomGenome(S) {
+  const g = [];
+  for (let i = 0; i < 10; i++) g.push((rnd(S) + rnd(S)) / 2);
+  g.push(Math.floor(rnd(S) * 4), Math.floor(rnd(S) * 4));
+  g.push(rnd(S) < 0.045 ? 1 : 0, rnd(S) < 0.045 ? 1 : 0);
+  return g;
+}
+function inherit(S, ga, gb) {
+  const g = [];
+  for (let i = 0; i < 14; i += 2) {
+    let x = rnd(S) < 0.5 ? ga[i] : ga[i + 1], y = rnd(S) < 0.5 ? gb[i] : gb[i + 1];
+    if (i < 10) {
+      if (rnd(S) < 0.1) x = clamp(x + (rnd(S) - 0.5) * 0.2, 0, 1);
+      if (rnd(S) < 0.1) y = clamp(y + (rnd(S) - 0.5) * 0.2, 0, 1);
+    } else if (i === 10) { if (rnd(S) < 0.02) x = Math.floor(rnd(S) * 4); }
+    else { if (rnd(S) < 0.002) x = 1; }
+    g.push(x, y);
+  }
+  return g;
+}
+function express(a) {
+  const g = a.g, av = i => (g[i] + g[i + 1]) / 2;
+  a.sz = 0.7 + 0.8 * av(0); a.spd = 0.7 + 0.6 * av(2); a.sh = av(4); a.ht = av(6); a.ap = 0.75 + 0.5 * av(8);
+  a.pat = Math.max(g[10], g[11]); a.shiny = g[12] === 1 && g[13] === 1 ? 1 : 0;
+  let stand = 0; for (let i = 0; i < 10; i += 2) if (av(i) > 0.8) stand++;
+  a.tier = a.shiny ? 3 : stand >= 2 ? 2 : stand === 1 ? 1 : 0;
+  return a;
+}
+
+/* ---------- state ---------- */
 function genesis(seed, epoch) {
-  const S = { v: 1, epoch, seed, tick: 0, nextId: 1, rng: [seed | 0, 0x9E3779B9 | 0, 0x243F6A88 | 0, 0xB7E15162 | 0],
-    cr: [], food: [], owners: ["wild"], scores: [{ b: 0, f: 0, w: 0 }], log: [], applied: [],
-    kKey: null, lastHandover: null, lastSleep: null };
+  const S = { v: 2, epoch, seed, tick: 0, seq: 0, rng: [seed | 0, 0x9E3779B9 | 0, 0x243F6A88 | 0, 0xB7E15162 | 0], nextId: 1,
+    an: [], food: [], eggs: [], rocks: new Array(12).fill(0), debris: [], murk: [], cur: [], gull: null,
+    nextGull: 2400, nextDebris: 200, bloom: 0, oxy: 1, owners: ["wild"], pl: [null], log: [] };
   for (let i = 0; i < 15; i++) rnd(S);
-  for (let i = 0; i < 30; i++) S.food.push([6 + rnd(S) * (W - 12), 6 + rnd(S) * (H - 12)]);
-  for (let i = 0; i < 9; i++) spawn(S, i % 3, 0, 20 + rnd(S) * (W - 40), 20 + rnd(S) * (H - 40), 70);
+  for (let i = 0; i < 50; i++) spawnFood(S, 0);
+  for (let s = 0; s < 4; s++) for (let i = 0; i < 3; i++) spawnAnimal(S, s, 0, 20 + rnd(S) * (W - 40), 20 + rnd(S) * (H - 40), randomGenome(S), 70);
   return S;
 }
-function spawn(S, s, o, x, y, e) {
+function spawnFood(S, k, x, y) {
+  if (x === undefined) {
+    const r = rnd(S), z = k === 1 ? 2 : r < 0.6 ? 1 : r < 0.85 ? 2 : 0, zx = [[4, 78], [82, 218], [222, 296]][z];
+    x = zx[0] + rnd(S) * (zx[1] - zx[0]); y = 4 + rnd(S) * (H - 8);
+  }
+  S.food.push([clamp(x, 3, W - 3), clamp(y, 3, H - 3), k, 0]);
+}
+function spawnAnimal(S, s, o, x, y, g, e) {
   let hx = rnd(S) * 2 - 1, hy = rnd(S) * 2 - 1; const L = Math.sqrt(hx * hx + hy * hy) || 1;
-  const c = { id: S.nextId++, s, o, x: clamp(x, 4, W - 4), y: clamp(y, 4, H - 4), hx: hx / L, hy: hy / L, e, a: 0, g: 1 };
-  S.cr.push(c); return c;
+  const a = express({ id: S.nextId++, s, o, x: clamp(x, 3, W - 3), y: clamp(y, 3, H - 3), hx: hx / L, hy: hy / L, e, a: 0, cd: 0, cx: 0, cy: 0, cu: 0, mt: 0, mu: 0, g });
+  S.an.push(a); return a;
 }
 function ownerIdx(S, key) {
   let i = S.owners.indexOf(key);
-  if (i < 0) { i = S.owners.length; S.owners.push(key); S.scores.push({ b: 0, f: 0, w: 0 }); }
+  if (i < 0) { i = S.owners.length; S.owners.push(key); S.pl.push(null); }
   return i;
 }
-function countOwners(S) { const n = new Array(S.owners.length).fill(0); for (const c of S.cr) n[c.o]++; return n; }
+function counts(S) { const n = new Array(S.owners.length).fill(0); for (const a of S.an) n[a.o]++; return n; }
 function addLog(S, m, k) { S.log.push({ t: S.tick, m, k: k || [] }); if (S.log.length > 40) S.log.splice(0, S.log.length - 40); }
-function isNight(t) { const ph = ((t + CLOCK0) % DAY) / DAY; return ph < 0.25 || ph > 0.8; }
+function rocks(S) { if (!S._rk || S._rkSeed !== S.seed) { S._rk = rockLayout(S.seed); S._rkSeed = S.seed; } return S._rk; }
+function nearRock(S, x, y) { const R = rocks(S); for (let i = 0; i < R.length; i++) { const r = R[i], dx = r.x - x, dy = r.y - y; if (dx * dx + dy * dy < (r.r + 6) * (r.r + 6)) return i; } return -1; }
+function inMurk(S, x, y) { for (const m of S.murk) { const dx = m.x - x, dy = m.y - y; if (dx * dx + dy * dy < m.r * m.r) return true; } return false; }
+function extraPrice(p) { return 10 * (1 << Math.min(p.bought, 6)); }
 
-function validAction(a) {
-  return a && (a.kind === "rel" || a.kind === "food") && typeof a.k === "string" && a.k.length < 120 &&
-    Number.isFinite(a.x) && Number.isFinite(a.y) && Number.isFinite(a.at) && a.x >= 0 && a.x <= W && a.y >= 0 && a.y <= H &&
-    (a.kind === "food" || (a.sp === 0 || a.sp === 1 || a.sp === 2));
-}
-function applyAction(S, a, ev) {
-  const o = ownerIdx(S, a.k);
-  if (a.kind === "rel") {
-    const n = countOwners(S)[o];
-    if (n >= OWNMAX || S.cr.length >= MAXCR) addLog(S, "{0}'s release bounced: pool is full", [a.k]);
-    else { const c = spawn(S, a.sp, o, a.x, a.y, 60); addLog(S, "{0} released a " + SPEC[a.sp].n, [a.k]); ev.push({ k: "land", x: c.x, y: c.y }); }
-  } else {
-    for (let i = 0; i < 6; i++) S.food.push([clamp(a.x + (rnd(S) - 0.5) * 26, 4, W - 4), clamp(a.y + (rnd(S) - 0.5) * 26, 4, H - 4)]);
-    if (S.food.length > 100) S.food.splice(0, S.food.length - 100);
-    addLog(S, "{0} dropped food", [a.k]); ev.push({ k: "land", x: a.x, y: a.y });
+/* ---------- actions (validated here, so every phone agrees) ---------- */
+const num = v => typeof v === "number" && v === v && v > -1e6 && v < 1e6;
+function applyAction(S, key, act, ev) {
+  if (!act || typeof act.t !== "string" || typeof key !== "string" || key.length > 120) return;
+  const o = ownerIdx(S, key); let p = S.pl[o];
+  if (act.t === "join") {
+    const f = Array.isArray(act.f) ? act.f.filter(s => s === 0 || s === 1 || s === 2 || s === 3) : [];
+    if (f.length !== 2 || f[0] === f[1]) return;
+    if (!p) { S.pl[o] = { f: [f[0], f[1]], cases: CASE_MAX, shells: 0, bought: 0, score: 0, born: 0, rare: 0, gulls: 0, last: S.tick }; addLog(S, "{0} joined with " + SPEC[f[0]].n + " and " + SPEC[f[1]].n, [key]); }
+    else p.f = [f[0], f[1]];
+    return;
   }
-  S.applied.push({ i: a.id, t: S.tick }); if (S.applied.length > 80) S.applied.shift();
-  ev.push({ k: "act", id: a.id, at: a.at, t: S.tick });
+  if (!p) return;
+  p.last = S.tick;
+  const t = act.t;
+  if (t === "egg") {
+    if (!num(act.x) || !num(act.y) || p.f.indexOf(act.s) < 0 || p.cases <= 0) return;
+    p.cases--;
+    const gs = [randomGenome(S), randomGenome(S), randomGenome(S)];
+    S.eggs.push({ id: S.nextId++, o, s: act.s, x: clamp(act.x, 6, W - 6), y: clamp(act.y, 6, H - 6), hatch: S.tick + CASE_HATCH, g: gs });
+    ev.push({ k: "egg", o, x: act.x, y: act.y });
+  } else if (t === "feed") {
+    if (!num(act.x) || !num(act.y)) return;
+    const k = act.k === 1 ? 1 : 0;
+    for (let i = 0; i < 5; i++) spawnFood(S, k, act.x + (rnd(S) - 0.5) * 18, act.y + (rnd(S) - 0.5) * 18);
+    if (S.food.length > MAXFOOD) S.food.splice(0, S.food.length - MAXFOOD);
+    ev.push({ k: "splash", x: act.x, y: act.y });
+  } else if (t === "call") {
+    if (!num(act.x) || !num(act.y)) return;
+    for (const a of S.an) if (a.o === o) { const dx = a.x - act.x, dy = a.y - act.y; if (dx * dx + dy * dy < 70 * 70) { a.cx = clamp(act.x, 3, W - 3); a.cy = clamp(act.y, 3, H - 3); a.cu = S.tick + 80; } }
+    ev.push({ k: "call", o, x: act.x, y: act.y });
+  } else if (t === "stir") {
+    if (!num(act.x1) || !num(act.y1) || !num(act.x2) || !num(act.y2)) return;
+    const dx = act.x2 - act.x1, dy = act.y2 - act.y1, L = Math.sqrt(dx * dx + dy * dy);
+    if (L < 8) return;
+    S.cur.push({ x1: act.x1, y1: act.y1, x2: act.x2, y2: act.y2, ux: dx / L, uy: dy / L, L, until: S.tick + CUR_T });
+    if (S.cur.length > 8) S.cur.shift();
+    S.murk.push({ x: (act.x1 + act.x2) / 2, y: (act.y1 + act.y2) / 2, r: 16 + Math.min(L, 80) * 0.2, until: S.tick + MURK_T });
+    if (S.murk.length > 14) S.murk.shift();
+  } else if (t === "flip") {
+    const i = act.i | 0, R = rocks(S); if (i < 0 || i >= R.length || S.rocks[i] > S.tick) return;
+    S.rocks[i] = S.tick + ROCK_SETTLE; const r = rnd(S), rk = R[i];
+    let what;
+    if (r < 0.5) { for (let j = 0; j < 4; j++) spawnFood(S, 0, rk.x + (rnd(S) - 0.5) * 22, rk.y + (rnd(S) - 0.5) * 22); for (let j = 0; j < 2; j++) spawnFood(S, 1, rk.x + (rnd(S) - 0.5) * 22, rk.y + (rnd(S) - 0.5) * 22); what = "food"; }
+    else if (r < 0.8) { p.shells += 3; what = "shell"; }
+    else if (r < 0.95) { const s = Math.floor(rnd(S) * 4); if (S.an.length < MAXAN && counts(S)[0] < WILDMAX) spawnAnimal(S, s, 0, rk.x + 8, rk.y, randomGenome(S), 60); what = "critter"; }
+    else { p.cases++; what = "rare"; addLog(S, "{0} flipped a rock and found a spare egg case", [key]); }
+    ev.push({ k: "flip", o, i, what, x: rk.x, y: rk.y });
+  } else if (t === "clear") {
+    const j = S.debris.findIndex(d => d.id === act.id); if (j < 0) return;
+    const d = S.debris[j]; S.debris.splice(j, 1); p.shells += 1;
+    ev.push({ k: "clear", o, x: d.x, y: d.y });
+  } else if (t === "mate") {
+    const A = S.an.find(a => a.id === act.a), B = S.an.find(a => a.id === act.b);
+    if (!A || !B || A === B || A.o !== o || B.o !== o || A.s !== B.s) return;
+    A.mt = B.id; B.mt = A.id; A.mu = B.mu = S.tick + 300;
+    ev.push({ k: "mate", o, x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 });
+  } else if (t === "shoo") {
+    const G = S.gull; if (!G || G.hp <= 0) return;
+    G.hp--; if (G.who.indexOf(o) < 0) G.who.push(o);
+    ev.push({ k: "shoo", o, x: G.x, y: G.y });
+  } else if (t === "buy") {
+    const price = extraPrice(p); if (p.shells < price || p.cases >= 6) return;
+    p.shells -= price; p.bought++; p.cases++;
+    ev.push({ k: "buy", o });
+  }
 }
-function step(S, due) {
-  S.tick++; const t = S.tick, ev = [], night = isNight(t);
-  for (const a of due) applyAction(S, a, ev);
-  if (S.food.length < 70 && t % (night ? 9 : 4) === 0) S.food.push([6 + rnd(S) * (W - 12), 6 + rnd(S) * (H - 12)]);
-  if (t % 150 === 0) { const n = countOwners(S)[0]; if (n < 5) spawn(S, Math.floor(rnd(S) * 3), 0, 10 + rnd(S) * (W - 20), 10 + rnd(S) * (H - 20), 60); }
-  // move: chase the nearest food in range, otherwise wander
-  for (const c of S.cr) {
-    const sp = SPEC[c.s]; c.a++;
-    let best = -1, bd = sp.sense * sp.sense;
-    for (let i = 0; i < S.food.length; i++) { const f = S.food[i], dx = f[0] - c.x, dy = f[1] - c.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
-    let tx, ty, v = sp.v * (night ? sp.night : 1) * (1.3 - 0.3 * c.g);
-    if (best >= 0) { const f = S.food[best], L = Math.sqrt(bd) || 1; tx = (f[0] - c.x) / L; ty = (f[1] - c.y) / L; v = Math.min(v, L); }
-    else {
-      if (rnd(S) < 0.04) { const hx = rnd(S) * 2 - 1, hy = rnd(S) * 2 - 1, L = Math.sqrt(hx * hx + hy * hy) || 1; c.hx = hx / L; c.hy = hy / L; }
-      tx = c.hx; ty = c.hy;
+
+/* ---------- one tick ---------- */
+function step(S, acts) {
+  S.tick++; const t = S.tick, ev = [], night = isNight(t), tide = tideLevel(t), R = rocks(S);
+  for (const x of acts) for (const a of x.a) applyAction(S, x.k, a, ev);
+
+  // calendar: low tide refills egg cases, midnight scores
+  if ((t + TIDE0) % TIDE === TIDE / 2) {
+    const n = counts(S); let any = false;
+    for (let o = 1; o < S.pl.length; o++) { const p = S.pl[o]; if (!p) continue; any = true;
+      if (p.cases < CASE_MAX) p.cases++;
+      if (n[o] === 0 && p.cases === 0 && !S.eggs.some(e => e.o === o)) p.cases = 1; }
+    if (any) addLog(S, "Low tide: everyone got an egg case back", []);
+    ev.push({ k: "lowtide" });
+  }
+  if ((t + CLOCK0) % DAY === SUNRISE) {
+    const n = counts(S);
+    for (let o = 1; o < S.pl.length; o++) { const p = S.pl[o]; if (!p) continue; p.score += n[o]; p.bought = 0; }
+    addLog(S, "Sunrise: every animal that survived the night scored a point", []);
+    ev.push({ k: "sunrise" });
+  }
+
+  // food: algae grows by day (most in the shallows), meat washes in at high tide, old food rots
+  if (S.food.length < 90 && rnd(S) < (night ? 0.012 : 0.045)) spawnFood(S, 0);
+  if (S.food.length < 100 && rnd(S) < (tide > 0.7 ? 0.025 : 0.008)) spawnFood(S, 1);
+  let rotted = 0;
+  for (const f of S.food) f[3]++;
+  if (S.food.length && S.food[0][3] > 1500) { const before = S.food.length; S.food = S.food.filter(f => f[3] <= 1500); rotted = before - S.food.length; }
+
+  // shared water: bloom from too much food and litter; oxygen falls at night with the bloom
+  const load = S.food.length + 3 * S.debris.length;
+  S.bloom = clamp(S.bloom + (load - 110) * 0.00002 + rotted * 0.003, 0, 2);
+  S.oxy = night ? clamp(S.oxy - 0.00004 - 0.0004 * S.bloom, 0, 1) : clamp(S.oxy + 0.001, 0, 1);
+
+  // debris and gulls arrive on their own schedule
+  if (t >= S.nextDebris) { if (S.debris.length < 6) S.debris.push({ id: S.nextId++, x: 10 + rnd(S) * (W - 20), y: 10 + rnd(S) * (H - 20), kind: Math.floor(rnd(S) * 3) }); S.nextDebris = t + 150 + Math.floor(rnd(S) * 200); }
+  if (!S.gull && t >= S.nextGull) {
+    let active = 0; for (let o = 1; o < S.pl.length; o++) if (S.pl[o] && t - S.pl[o].last < 3000) active++;
+    const need = 4 + 2 * active, tx = 95 + rnd(S) * 195, ty = 20 + rnd(S) * (H - 40);
+    S.gull = { x: tx < 190 ? -10 : W + 10, y: ty, tx, ty, hp: need, need, until: t + 150, who: [] };
+    ev.push({ k: "gull" });
+  }
+  if (S.gull) {
+    const G = S.gull; G.x += (G.tx - G.x) * 0.06; G.y += (G.ty - G.y) * 0.06;
+    if (G.hp <= 0) {
+      for (const o of G.who) { const p = S.pl[o]; if (p) { p.score += 1; p.shells += 2; p.gulls++; } }
+      addLog(S, "The gull was chased off" + (G.who.length ? " by " + G.who.map((_, i) => "{" + i + "}").join(", ") : ""), G.who.slice(0, 9).map(o => S.owners[o]));
+      ev.push({ k: "chased", x: G.x, y: G.y }); S.gull = null; S.nextGull = t + 1800 + Math.floor(rnd(S) * 1800);
+    } else if (t >= G.until) {
+      const cand = S.an.filter(a => nearRock(S, a.x, a.y) < 0 && zoneOf(a.x) !== 0 && (a.x - G.tx) * (a.x - G.tx) + (a.y - G.ty) * (a.y - G.ty) < 50 * 50);
+      cand.sort((p, q) => ((p.x - G.tx) * (p.x - G.tx) + (p.y - G.ty) * (p.y - G.ty)) - ((q.x - G.tx) * (q.x - G.tx) + (q.y - G.ty) * (q.y - G.ty)) || p.id - q.id);
+      const taken = [];
+      for (const a of cand.slice(0, 2)) if (rnd(S) < 0.8 * (1 - 0.6 * a.sh) * (a.sz > 1.3 ? 0.5 : 1)) { a.dead = "gull"; taken.push(a); }
+      addLog(S, taken.length ? "The gull grabbed " + taken.length + " animal" + (taken.length > 1 ? "s" : "") + (taken.length ? " (" + taken.map(a => SPEC[a.s].n).join(", ") + ")" : "") : "The gull left empty-handed", []);
+      ev.push({ k: "gulldone", x: G.x, y: G.y, n: taken.length }); S.gull = null; S.nextGull = t + 1800 + Math.floor(rnd(S) * 1800);
     }
-    c.x += tx * v; c.y += ty * v;
-    if (c.x < 4) { c.x = 4; c.hx = Math.abs(c.hx); } else if (c.x > W - 4) { c.x = W - 4; c.hx = -Math.abs(c.hx); }
-    if (c.y < 4) { c.y = 4; c.hy = Math.abs(c.hy); } else if (c.y > H - 4) { c.y = H - 4; c.hy = -Math.abs(c.hy); }
-    c.e -= sp.burn * (0.6 + 0.4 * c.g) * (night ? 0.8 : 1);
   }
-  // eat: creatures claim food; a contested pellet between owners is a seeded coin flip
+  S.murk = S.murk.filter(m => m.until > t);
+  S.cur = S.cur.filter(c => c.until > t);
+
+  // eggs hatch
+  if (S.eggs.length) {
+    const keep = [];
+    for (const eg of S.eggs) {
+      if (eg.hatch > t) { keep.push(eg); continue; }
+      const n = counts(S), born = [];
+      for (const g of eg.g) { if (S.an.length >= MAXAN || n[eg.o] >= OWNMAX) break; born.push(spawnAnimal(S, eg.s, eg.o, eg.x + (rnd(S) - 0.5) * 10, eg.y + (rnd(S) - 0.5) * 10, g, SPEC[eg.s].maxE * 0.8)); n[eg.o]++; }
+      const p = S.pl[eg.o], tiers = born.map(a => a.tier), shiny = tiers.filter(x => x === 3).length, rare = tiers.filter(x => x === 2).length;
+      if (p) { p.born += born.length; p.score += 5 * shiny; p.rare += shiny + rare; }
+      const best = Math.max(0, ...tiers);
+      addLog(S, "{0}'s egg case hatched " + born.length + " " + SPEC[eg.s].n + (born.length === 1 ? "" : "s") + (best >= 1 ? ", best: " + TIERS[best] + (best === 3 ? " ✨" : "") : ""), [S.owners[eg.o]]);
+      ev.push({ k: "hatch", o: eg.o, s: eg.s, x: eg.x, y: eg.y, tiers, ids: born.map(a => a.id) });
+    }
+    S.eggs = keep;
+  }
+
+  // spatial grids (rebuilt each tick, iterated in fixed order)
+  const fg = new Array(GC * GR), ag = new Array(GC * GR);
+  for (let i = 0; i < fg.length; i++) { fg[i] = []; ag[i] = []; }
+  const cellOf = (x, y) => clamp(Math.floor(y / CELL), 0, GR - 1) * GC + clamp(Math.floor(x / CELL), 0, GC - 1);
+  for (let i = 0; i < S.food.length; i++) fg[cellOf(S.food[i][0], S.food[i][1])].push(i);
+  const byId = new Map();
+  for (let i = 0; i < S.an.length; i++) { const a = S.an[i]; ag[cellOf(a.x, a.y)].push(i); byId.set(a.id, a); }
+  function nearest(grid, list, x, y, rad, ok) {
+    const c0 = clamp(Math.floor((x - rad) / CELL), 0, GC - 1), c1 = clamp(Math.floor((x + rad) / CELL), 0, GC - 1);
+    const r0 = clamp(Math.floor((y - rad) / CELL), 0, GR - 1), r1 = clamp(Math.floor((y + rad) / CELL), 0, GR - 1);
+    let best = -1, bd = rad * rad;
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) for (const i of grid[r * GC + c]) {
+      const it = list[i], ix = it.x !== undefined ? it.x : it[0], iy = it.y !== undefined ? it.y : it[1];
+      const dx = ix - x, dy = iy - y, d = dx * dx + dy * dy;
+      if (d < bd || (d === bd && i < best)) { if (ok(it)) { bd = d; best = i; } }
+    }
+    return best;
+  }
+
+  // animals: decide, move, burn energy
+  const G = S.gull;
+  for (const a of S.an) {
+    if (a.dead) continue;
+    const sp = SPEC[a.s]; a.a++;
+    const murky = inMurk(S, a.x, a.y), z = zoneOf(a.x), rockI = nearRock(S, a.x, a.y);
+    const hungry = a.e < 0.75 * sp.maxE, ready = a.a >= sp.mature && a.cd <= t && a.e >= 0.65 * sp.maxE;
+    let tx = null, ty = null; a._food = -1; a._prey = 0;
+    if (a.cu > t) { tx = a.cx; ty = a.cy; }
+    else if (a.mu > t && byId.has(a.mt) && !byId.get(a.mt).dead) { const m = byId.get(a.mt); tx = m.x; ty = m.y; }
+    else if (G && rockI < 0 && (a.x - G.tx) * (a.x - G.tx) + (a.y - G.ty) * (a.y - G.ty) < 45 * 45) {
+      let bi = 0, bd = 1e9; for (let i = 0; i < R.length; i++) { const d = (R[i].x - a.x) * (R[i].x - a.x) + (R[i].y - a.y) * (R[i].y - a.y); if (d < bd) { bd = d; bi = i; } }
+      tx = R[bi].x; ty = R[bi].y;
+    } else if (hungry) {
+      const sense = sp.sense * (murky ? 0.6 : 1);
+      if (sp.prey >= 0 && a.e < 0.45 * sp.maxE) {
+        const pi = nearest(ag, S.an, a.x, a.y, sense, b => !b.dead && b.s === sp.prey && b.a > 300);
+        if (pi >= 0) { const b = S.an[pi]; tx = b.x; ty = b.y; a._prey = b.id; }
+      }
+      if (tx === null) {
+        const fi = nearest(fg, S.food, a.x, a.y, sense, f => sp.diet[f[2]] === 1);
+        if (fi >= 0) { tx = S.food[fi][0]; ty = S.food[fi][1]; }
+      }
+    } else if (ready) {
+      const mi = nearest(ag, S.an, a.x, a.y, sp.sense, b => b !== a && !b.dead && b.s === a.s && b.a >= SPEC[b.s].mature && b.cd <= t && b.e >= 0.65 * SPEC[b.s].maxE);
+      if (mi >= 0) { tx = S.an[mi].x; ty = S.an[mi].y; }
+    }
+    if (tx === null) {
+      const pref = a.ht < 0.35 ? 0 : a.ht > 0.65 ? 1 : -1;
+      if (pref >= 0 && z !== pref && rnd(S) < 0.01) { const cx = pref === 0 ? 40 : 150; const dx = cx - a.x, dy = H / 2 - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1; a.hx = dx / L; a.hy = dy / L; }
+      else if (rnd(S) < 0.03) { const hx = rnd(S) * 2 - 1, hy = rnd(S) * 2 - 1, L = Math.sqrt(hx * hx + hy * hy) || 1; a.hx = hx / L; a.hy = hy / L; }
+      tx = a.x + a.hx * 10; ty = a.y + a.hy * 10;
+    }
+    let v = sp.v * a.spd * (1.15 - 0.25 * a.sz) * (murky ? 0.6 : 1) * (night ? 0.85 : 1);
+    const dx = tx - a.x, dy = ty - a.y, L = Math.sqrt(dx * dx + dy * dy);
+    if (L > 0.001) { const st = Math.min(v, L); a.x += dx / L * st; a.y += dy / L * st; }
+    for (const c of S.cur) {
+      const px = a.x - c.x1, py = a.y - c.y1, along = px * c.ux + py * c.uy;
+      if (along < -6 || along > c.L + 6) continue;
+      const off = px * c.uy - py * c.ux;
+      if (off > -14 && off < 14) { const k = 1.2 * (c.until - t) / CUR_T; a.x += c.ux * k; a.y += c.uy * k; }
+    }
+    if (a.x < 3) { a.x = 3; a.hx = Math.abs(a.hx); } else if (a.x > W - 3) { a.x = W - 3; a.hx = -Math.abs(a.hx); }
+    if (a.y < 3) { a.y = 3; a.hy = Math.abs(a.hy); } else if (a.y > H - 3) { a.y = H - 3; a.hy = -Math.abs(a.hy); }
+    let burn = sp.burn * (0.5 + 0.5 * a.sz * a.sz) * a.ap * (0.6 + 0.4 * a.spd) * (night ? 0.85 : 1);
+    if (z === 1 && tide < 0.3 && !night) burn *= 1 + 1.5 * (1 - a.ht);
+    if (S.oxy < 0.3) burn += 0.03 * (0.3 - S.oxy) / 0.3 * (sp.active ? 1.5 : 1);
+    a.e -= burn;
+    a._murky = murky; a._rock = rockI;
+  }
+  for (const f of S.food) for (const c of S.cur) {
+    const px = f[0] - c.x1, py = f[1] - c.y1, along = px * c.ux + py * c.uy;
+    if (along < -6 || along > c.L + 6) continue;
+    const off = px * c.uy - py * c.ux;
+    if (off > -14 && off < 14) { const k = 1.2 * (c.until - t) / CUR_T; f[0] = clamp(f[0] + c.ux * k, 3, W - 3); f[1] = clamp(f[1] + c.uy * k, 3, H - 3); }
+  }
+
+  // eating: contested food between two owners is a seeded coin flip
   const claims = new Map();
-  for (let ci = 0; ci < S.cr.length; ci++) {
-    const c = S.cr[ci], rr = SPEC[c.s].r * c.g + 2; let best = -1, bd = rr * rr;
-    for (let i = 0; i < S.food.length; i++) { const f = S.food[i], dx = f[0] - c.x, dy = f[1] - c.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
-    if (best >= 0) { let l = claims.get(best); if (!l) { l = []; claims.set(best, l); } l.push(ci); }
+  for (let i = 0; i < S.an.length; i++) {
+    const a = S.an[i]; if (a.dead) continue; const sp = SPEC[a.s];
+    if (a.e > sp.maxE - 5) continue;
+    const er = (sp.r * a.sz * 0.6 + 2) * (a._murky ? 0.6 : 1);
+    const fi = nearest(fg, S.food, a.x, a.y, er, f => sp.diet[f[2]] === 1 && !f[4]);
+    if (fi >= 0) { let l = claims.get(fi); if (!l) { l = []; claims.set(fi, l); } l.push(i); }
   }
   if (claims.size) {
-    const eaten = new Set(), keys = [...claims.keys()].sort((a, b) => a - b);
+    const keys = [...claims.keys()].sort((p, q) => p - q), eaten = new Set();
     for (const fi of keys) {
       const l = claims.get(fi); let wi = l[0];
       if (l.length > 1) {
         wi = l[Math.floor(rnd(S) * l.length)];
-        const w = S.cr[wi], li = l.find(ci => S.cr[ci].o !== w.o);
-        if (li !== undefined) {
-          const lo = S.cr[li]; S.scores[w.o].w++;
-          ev.push({ k: "flip", x: w.x, y: w.y });
-          const lastFlip = S.log.length ? S.log.filter(e => e.m.indexOf("coin flip") > 0).pop() : null;
-          if (!lastFlip || t - lastFlip.t > 80) addLog(S, "{0}'s " + SPEC[w.s].n + " beat {1}'s " + SPEC[lo.s].n + " to food — coin flip", [S.owners[w.o], S.owners[lo.o]]);
-        }
+        const w = S.an[wi], lo = l.find(i => S.an[i].o !== w.o);
+        if (lo !== undefined) ev.push({ k: "coin", x: w.x, y: w.y });
       }
-      const c = S.cr[wi]; c.e = Math.min(SPEC[c.s].maxE, c.e + 26); S.scores[c.o].f++; eaten.add(fi);
+      const a = S.an[wi], f = S.food[fi]; a.e = Math.min(SPEC[a.s].maxE, a.e + FOOD_E[f[2]] * a.ap * (SPEC[a.s].eff ? SPEC[a.s].eff[f[2]] : 1)); eaten.add(fi);
     }
     S.food = S.food.filter((_, i) => !eaten.has(i));
   }
-  // births (size gene mutates) and deaths
-  const cnt = countOwners(S), keep = [], born = [];
-  for (const c of S.cr) {
-    const sp = SPEC[c.s];
-    if (c.e <= 0 || c.a > sp.life) {
-      cnt[c.o]--; if (cnt[c.o] === 0 && c.o !== 0) addLog(S, "{0}'s last creature is gone", [S.owners[c.o]]);
-      continue;
-    }
-    keep.push(c);
-    if (c.e > sp.repE && c.a > 90 && S.cr.length + born.length < MAXCR && cnt[c.o] < (c.o === 0 ? WILDMAX : OWNMAX)) {
-      c.e *= 0.5; cnt[c.o]++;
-      const ch = { id: S.nextId++, s: c.s, o: c.o, x: clamp(c.x + rnd(S) * 6 - 3, 4, W - 4), y: clamp(c.y + rnd(S) * 6 - 3, 4, H - 4),
-        hx: -c.hx, hy: -c.hy, e: c.e, a: 0, g: clamp(c.g + (rnd(S) - 0.5) * 0.24, 0.6, 1.5) };
-      born.push(ch); S.scores[c.o].b++; ev.push({ k: "born", x: ch.x, y: ch.y });
-    }
+
+  // hunting: crabs take snails, sculpins take shrimp; shells, rocks and murk help prey
+  for (const a of S.an) {
+    if (a.dead || !a._prey) continue;
+    const b = byId.get(a._prey); if (!b || b.dead) continue;
+    const dx = b.x - a.x, dy = b.y - a.y, rr = SPEC[a.s].r * a.sz * 0.6 + 4;
+    if (dx * dx + dy * dy > rr * rr) continue;
+    const p = 0.05 * clamp(a.sz / b.sz, 0.5, 2) * (1 - 0.7 * b.sh) * (1.2 - 0.5 * b.spd) * (b._rock >= 0 ? 0.4 : 1) * (b._murky ? 0.5 : 1);
+    if (rnd(S) < p) { b.dead = "eaten"; a.e = Math.min(SPEC[a.s].maxE, a.e + 35); ev.push({ k: "kill", x: b.x, y: b.y }); }
   }
-  S.cr = born.length ? keep.concat(born) : keep;
+
+  // waves, oxygen, hunger, age
+  for (const a of S.an) {
+    if (a.dead) continue; const sp = SPEC[a.s];
+    if (zoneOf(a.x) === 2 && tide > 0.75 && rnd(S) < 0.0004 * (1 - a.sh) * (1.6 - a.sz)) { a.dead = "washed"; ev.push({ k: "wash", x: a.x, y: a.y }); continue; }
+    if (S.oxy < 0.3 && rnd(S) < 0.0006 * (0.3 - S.oxy) / 0.3 * (sp.active ? 1.5 : 1)) { a.dead = "oxygen"; continue; }
+    if (a.e <= 0) { a.dead = "hunger"; continue; }
+    if (a.a > sp.life) { a.dead = "age"; continue; }
+  }
+
+  // breeding: pairs of the same species meet; matchmade pairs almost always succeed
+  const n = counts(S), born = [], spc = [0, 0, 0, 0];
+  for (const a of S.an) if (!a.dead) spc[a.s]++;
+  for (let i = 0; i < S.an.length; i++) {
+    const a = S.an[i], sp = SPEC[a.s];
+    if (a.dead || a.a < sp.mature || a.cd > t || a.e < 0.65 * sp.maxE || spc[a.s] >= 35) continue;
+    const j = nearest(ag, S.an, a.x, a.y, 12, b => b !== a && !b.dead && b.s === a.s && b.a >= sp.mature && b.cd <= t && b.e >= 0.65 * sp.maxE && b.id > a.id);
+    if (j < 0) continue;
+    const b = S.an[j], matched = a.mt === b.id && b.mt === a.id && a.mu > t;
+    if (rnd(S) >= (matched ? 0.25 : 0.008)) continue;
+    let o = a.o;
+    if (a.o !== b.o) { o = rnd(S) < 0.5 ? a.o : b.o; ev.push({ k: "coin", x: a.x, y: a.y }); }
+    a.e -= 25; b.e -= 25; a.cd = b.cd = t + 1500; a.mu = b.mu = 0;
+    for (let c = 0; c < sp.clutch; c++) {
+      if (S.an.length + born.length >= MAXAN || n[o] >= (o === 0 ? WILDMAX : OWNMAX)) break;
+      const g = inherit(S, a.g, b.g); n[o]++;
+      let hx = rnd(S) * 2 - 1, hy = rnd(S) * 2 - 1; const L = Math.sqrt(hx * hx + hy * hy) || 1;
+      spc[a.s]++;
+      born.push(express({ id: S.nextId++, s: a.s, o, x: clamp(a.x + rnd(S) * 6 - 3, 3, W - 3), y: clamp(a.y + rnd(S) * 6 - 3, 3, H - 3), hx: hx / L, hy: hy / L, e: 40, a: 0, cd: t + 900, cx: 0, cy: 0, cu: 0, mt: 0, mu: 0, g }));
+      if (S.pl[o]) S.pl[o].born++;
+    }
+    if (born.length) { const last = born[born.length - 1]; ev.push({ k: "born", x: last.x, y: last.y, o, shiny: last.shiny }); if (last.shiny && o !== 0) addLog(S, "{0} bred a shiny " + sp.n + " ✨", [S.owners[o]]); }
+  }
+
+  // remove the dead, add the born, report owners whose line ended
+  const before = counts(S);
+  S.an = S.an.filter(a => !a.dead);
+  if (born.length) S.an = S.an.concat(born);
+  const after = counts(S);
+  for (let o = 1; o < after.length; o++) if (before[o] > 0 && after[o] === 0 && S.pl[o]) addLog(S, "{0}'s last animal is gone — the next low tide brings an egg case", [S.owners[o]]);
+
+  // keep a small wild population so there is always prey
+  if (t % 600 === 0) {
+    const wild = [0, 0, 0, 0]; for (const a of S.an) if (a.o === 0) wild[a.s]++;
+    for (let s = 0; s < 4; s++) if (wild[s] < 3 && S.an.length < MAXAN) spawnAnimal(S, s, 0, 20 + rnd(S) * (W - 40), 20 + rnd(S) * (H - 40), randomGenome(S), 60);
+  }
   return ev;
 }
+
+/* ---------- check code, save format ---------- */
 function hashOf(S) {
   let h = (S.tick * 2654435761) | 0;
   const mix = v => { h = (Math.imul(h ^ v, 16777619) + 0x9E37) | 0; };
-  mix(S.cr.length); mix(S.food.length); mix(S.nextId); for (const r of S.rng) mix(r);
-  for (const c of S.cr) { mix(c.id); mix((c.x * 1000) | 0); mix((c.y * 1000) | 0); mix((c.e * 1000) | 0); mix((c.g * 1000) | 0); }
-  for (const f of S.food) { mix((f[0] * 1000) | 0); mix((f[1] * 1000) | 0); }
+  const q = v => (v * 1000) | 0;
+  mix(S.an.length); mix(S.food.length); mix(S.eggs.length); mix(S.nextId); for (const r of S.rng) mix(r);
+  mix(q(S.bloom)); mix(q(S.oxy));
+  for (const a of S.an) { mix(a.id); mix(q(a.x)); mix(q(a.y)); mix(q(a.e)); mix(a.o); }
+  for (const f of S.food) { mix(q(f[0])); mix(q(f[1])); }
+  for (const p of S.pl) if (p) { mix(p.cases); mix(p.shells); mix(p.score); }
   return h >>> 0;
 }
+const AN_F = ["id", "s", "o", "x", "y", "hx", "hy", "e", "a", "cd", "cx", "cy", "cu", "mt", "mu"];
 function pack(S) {
-  const cr = []; for (const c of S.cr) cr.push(c.id, c.s, c.o, c.x, c.y, c.hx, c.hy, c.e, c.a, c.g);
-  const food = []; for (const f of S.food) food.push(f[0], f[1]);
-  const sc = []; for (const s of S.scores) sc.push(s.b, s.f, s.w);
-  return { v: 1, epoch: S.epoch, seed: S.seed, tick: S.tick, nextId: S.nextId, rng: S.rng.slice(), cr, food,
-    owners: S.owners.slice(), scores: sc, log: S.log.map(e => ({ t: e.t, m: e.m, k: e.k.slice() })),
-    applied: S.applied.map(a => ({ i: a.i, t: a.t })), kKey: S.kKey, lastHandover: S.lastHandover, lastSleep: S.lastSleep };
+  const an = []; for (const a of S.an) { for (const f of AN_F) an.push(a[f]); for (const g of a.g) an.push(g); }
+  const food = []; for (const f of S.food) food.push(f[0], f[1], f[2], f[3]);
+  return { v: 2, epoch: S.epoch, seed: S.seed, tick: S.tick, seq: S.seq, rng: S.rng.slice(), nextId: S.nextId, an, food,
+    eggs: S.eggs.map(e => ({ id: e.id, o: e.o, s: e.s, x: e.x, y: e.y, hatch: e.hatch, g: e.g.map(g => g.slice()) })),
+    rocks: S.rocks.slice(), debris: S.debris.map(d => ({ ...d })), murk: S.murk.map(m => ({ ...m })), cur: S.cur.map(c => ({ ...c })),
+    gull: S.gull ? { ...S.gull, who: S.gull.who.slice() } : null, nextGull: S.nextGull, nextDebris: S.nextDebris, bloom: S.bloom, oxy: S.oxy,
+    owners: S.owners.slice(), pl: S.pl.map(p => p ? { ...p, f: p.f.slice() } : null), log: S.log.map(e => ({ t: e.t, m: e.m, k: e.k.slice() })),
+    kKey: S.kKey || null, lastHandover: S.lastHandover || null, lastSleep: S.lastSleep || null };
 }
 function unpack(d) {
-  const S = { v: 1, epoch: d.epoch, seed: d.seed, tick: d.tick, nextId: d.nextId, rng: Array.from(d.rng), cr: [], food: [],
-    owners: Array.from(d.owners), scores: [], log: (d.log || []).map(e => ({ t: e.t, m: String(e.m), k: Array.from(e.k || []) })),
-    applied: (d.applied || []).map(a => ({ i: a.i, t: a.t })), kKey: d.kKey || null,
-    lastHandover: d.lastHandover ? { ...d.lastHandover } : null, lastSleep: d.lastSleep ? { ...d.lastSleep } : null };
-  const c = d.cr; for (let i = 0; i < c.length; i += 10) S.cr.push({ id: c[i], s: c[i + 1], o: c[i + 2], x: c[i + 3], y: c[i + 4], hx: c[i + 5], hy: c[i + 6], e: c[i + 7], a: c[i + 8], g: c[i + 9] });
-  for (let i = 0; i < d.food.length; i += 2) S.food.push([d.food[i], d.food[i + 1]]);
-  for (let i = 0; i < d.scores.length; i += 3) S.scores.push({ b: d.scores[i], f: d.scores[i + 1], w: d.scores[i + 2] });
+  const S = { v: 2, epoch: d.epoch, seed: d.seed, tick: d.tick, seq: d.seq || 0, rng: Array.from(d.rng), nextId: d.nextId, an: [], food: [],
+    eggs: (d.eggs || []).map(e => ({ id: e.id, o: e.o, s: e.s, x: e.x, y: e.y, hatch: e.hatch, g: e.g.map(g => Array.from(g)) })),
+    rocks: Array.from(d.rocks), debris: (d.debris || []).map(x => ({ ...x })), murk: (d.murk || []).map(x => ({ ...x })), cur: (d.cur || []).map(x => ({ ...x })),
+    gull: d.gull ? { ...d.gull, who: Array.from(d.gull.who || []) } : null, nextGull: d.nextGull, nextDebris: d.nextDebris, bloom: d.bloom, oxy: d.oxy,
+    owners: Array.from(d.owners), pl: d.pl.map(p => p ? { ...p, f: Array.from(p.f) } : null), log: (d.log || []).map(e => ({ t: e.t, m: String(e.m), k: Array.from(e.k || []) })),
+    kKey: d.kKey || null, lastHandover: d.lastHandover || null, lastSleep: d.lastSleep || null };
+  const N = AN_F.length + 14;
+  for (let i = 0; i < d.an.length; i += N) {
+    const a = {}; AN_F.forEach((f, j) => a[f] = d.an[i + j]); a.g = d.an.slice(i + AN_F.length, i + N); S.an.push(express(a));
+  }
+  for (let i = 0; i < d.food.length; i += 4) S.food.push([d.food[i], d.food[i + 1], d.food[i + 2], d.food[i + 3]]);
   return S;
 }
-/* ---------- action schedule (same rule on every screen) ---------- */
-function dueActions(S, store) {
-  const next = S.tick + 1, done = new Set(S.applied.map(a => a.i)), out = [];
-  for (const a of store.values()) if (a.at <= next && a.at > next - 300 && !done.has(a.id)) out.push(a);
-  out.sort((p, q) => p.at - q.at || (p.id < q.id ? -1 : p.id > q.id ? 1 : 0));
-  return out;
-}
-if (typeof module !== "undefined") module.exports = { genesis, step, hashOf, pack, unpack, dueActions, W, H, SPEC };
+if (typeof module !== "undefined") module.exports = { genesis, step, hashOf, pack, unpack, applyAction, tideLevel, isNight, dayPhase, rockLayout, express, extraPrice, zoneOf, counts,
+  W, H, DAY, TIDE, CLOCK0, TIDE0, SUNRISE, SPEC, TIERS, PATTERNS, ZONES, GENES, MAXAN, OWNMAX, CASE_MAX };
 
 </script>
 <script>
 "use strict";
 /* ============================================================
-   Tidekin online test — Firebase Realtime Database transport.
-   Same design as the in-Claude version: one keeper (lease),
-   checkpoints, deterministic followers, actions on a shared tick.
+   Tidekin Slice 1 — network + interface.
+   Network: one keeper (lease) orders every player's taps into a
+   numbered log; all phones apply the log at the same ticks and
+   compare check codes; a compressed save is fetched only when
+   joining or out of step.
    ============================================================ */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCa_di7zsySnKivCwCOm0XTfvSb6E6V8Fs",
@@ -370,80 +659,104 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "935072531861",
   appId: "1:935072531861:web:e4dcd2327ed7cdfccfa29c",
 };
-const ROOT = "tk1";
+const ROOT = "tk2", LEAD = 8, BEAT_EVERY = 20, SAVE_EVERY = 600, CAP = 24000, LEASE_TTL = 8000, RENEW_MS = 2500, TRY_MS = 3000, HANDOVER_GAP = 30000;
 const $ = id => document.getElementById(id);
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const myTab = Math.random().toString(36).slice(2, 10);
 const admin = location.hash === "#admin";
+const pad = n => String(n).padStart(9, "0");
+
 let rdb = null, uid = null, myKey = "t:" + myTab, authOk = false, authErr = null, offset = 0, online = false;
 const R = {};
 const serverNow = () => Date.now() + offset;
-let mode = "booting";             // booting | live | failed
+let mode = "booting";
 let S = genesis(20261014, 0);
-let isKeeper = false, paused = true, hasState = false;
-let baseTick = 0, baseTime = performance.now(), lastStepAt = performance.now();
-const store = new Map(), hashHist = new Map();
-let prevPos = new Map();
+let isKeeper = false, hasState = false, catching = false, catchPct = 0, resyncing = false;
+let baseTick = 0, baseTime = performance.now(), lastStepAt = performance.now(), prevPos = new Map();
+const logMap = new Map(), hashHist = new Map(), pendingChecks = new Map();
+let prunedTo = 0, joinSent = false;
+let beat = null, beatAt = 0, kSeq = 0, lastAt = 0, lastSaveSeq = 0, prevSaveSeq = 0, saving = false, inboxOn = false;
 let leaseUntil = 0, lastLeaseTry = 0, leaseBusy = false, keeperDoc = null, releasedAt = 0;
-let writing = false, cpPending = false, toDelete = [], cpSent = 0, cpRecv = 0, lastCpAt = 0, lastCpBytes = 0, lastCpTick = 0, lastCpGap = null, prevCpRecvAt = 0;
-let predOk = 0, predAll = 0, lastPred = null, lastSnapLocal = 0;
-let myLast = null, lastSend = 0, catchingUp = false;
-let peers = {}, players = {}, pingRtt = null, ackMs = null;
-let curMode = "rel", curSp = 0, resetArm = 0, cursor = null, presT = 0;
-let myName = ls.get("tk-name") || "";
+let checksOk = 0, checksAll = 0, resyncs = 0, lastResyncWhy = "", blockedSince = 0;
+let bytes = 0, bootAt = performance.now(), saveBytes = 0;
+let peers = {}, players = {}, myName = ls.get("tk-name") || "";
+let queue = [], sentBatches = new Map(), lastTapMs = null, lastTapLate = 0, nonce = 0;
+let tool = "look", eggSp = -1, cursor = null, presT = 0, selected = 0, resetArm = 0;
 const fx = [];
+const count = v => { try { bytes += v == null ? 4 : JSON.stringify(v).length; } catch (e) {} };
 
-/* ---------- simulation clock ---------- */
-function targetTick() { return baseTick + Math.floor((performance.now() - baseTime) / TICK_MS); }
+/* ---------- my player in the sim ---------- */
+function meIdx() { return S.owners.indexOf(myKey); }
+function me() { const i = meIdx(); return i >= 0 ? S.pl[i] : null; }
+
+/* ---------- stepping ---------- */
+function targetTick() {
+  if (isKeeper) return baseTick + Math.floor((performance.now() - baseTime) / TICK_MS);
+  if (!beat) return S.tick;
+  return beat.tick + Math.floor((serverNow() - beat.wall) / TICK_MS) - 2;
+}
+function stepOnce() {
+  const due = []; let s = S.seq;
+  for (;;) { const e = logMap.get(s + 1); if (!e || e.at > S.tick + 1) break; due.push(e); s++; }
+  if (!isKeeper) {                          // a later entry is due but an earlier one hasn't arrived: wait
+    for (const e of logMap.values()) if (e.seq > s && e.at <= S.tick + 1) { if (!blockedSince) blockedSince = performance.now(); return null; }
+    blockedSince = 0;
+  }
+  const ev = step(S, due);
+  if (due.length) {
+    S.seq = due[due.length - 1].seq;
+    for (const e of due) { const b = e.n && sentBatches.get(e.n); if (b) { lastTapMs = performance.now() - b.sent; lastTapLate = Math.max(0, S.tick - b.at); sentBatches.delete(e.n); } }
+  }
+  return ev;
+}
 function runSteps(n) {
   let ev = [];
   for (let i = 0; i < n; i++) {
-    if (i === n - 1) { prevPos = new Map(); for (const c of S.cr) prevPos.set(c.id, [c.x, c.y]); }
-    const e = step(S, dueActions(S, store));
-    if (!isKeeper) { hashHist.set(S.tick, hashOf(S)); if (hashHist.size > 300) hashHist.delete(hashHist.keys().next().value); }
-    if (n - i < 12) ev = ev.concat(e);
-    if (isKeeper) for (const x of e) if (x.k === "act") toDelete.push({ id: x.id, t: x.t });
-    if (isKeeper && !catchingUp && S.tick % CP_EVERY === 0) writeCheckpoint();
+    if (i === n - 1) { prevPos = new Map(); for (const a of S.an) prevPos.set(a.id, [a.x, a.y]); }
+    const e = stepOnce(); if (!e) break;
+    if (!isKeeper) {
+      hashHist.set(S.tick, hashOf(S)); if (hashHist.size > 400) hashHist.delete(hashHist.keys().next().value);
+      if (pendingChecks.has(S.tick)) { const h = pendingChecks.get(S.tick); pendingChecks.delete(S.tick); compareCheck(S.tick, h); if (resyncing) break; }
+    }
+    if (n - i < 15) ev = ev.concat(e);
+    if (isKeeper && !catching) {
+      if (S.tick % BEAT_EVERY === 0) writeBeat();
+      if (S.tick % SAVE_EVERY === 0) writeSave();
+    }
   }
   lastStepAt = performance.now();
-  for (const x of ev) {
-    if (x.k === "flip") fx.push({ k: "coin", x: x.x, y: x.y, t0: performance.now() });
-    else if (x.k === "born") fx.push({ k: "spark", x: x.x, y: x.y, t0: performance.now() });
-    else if (x.k === "land") fx.push({ k: "splash", x: x.x, y: x.y, t0: performance.now() });
-    else if (x.k === "act" && myLast && x.id === myLast.id && isKeeper) myLast.applied = x.t;
-  }
-  for (const [id, a] of store) if (a.at < S.tick - 320) store.delete(id);
+  if (!catching) handleEvents(ev);
+  for (const [seq, e] of logMap) if (seq <= Math.min(S.seq, prevSaveSeq) && e.at < S.tick - 1500) logMap.delete(seq);
 }
 function simLoop() {
-  if (mode !== "live") return;
+  if (mode !== "live" || catching || resyncing || !hasState) return;
   if (!isKeeper) {
-    if (hasState && !paused && performance.now() - lastSnapLocal > 15000 && !keeperAlive()) setPaused(true);
-    if (paused) { baseTick = S.tick; baseTime = performance.now(); return; }
+    if (!beat || serverNow() - beat.wall > 10000) return;
+    if (blockedSince && performance.now() - blockedSince > 2500) { blockedSince = 0; resync("a tap arrived out of order"); return; }
   }
   const n = targetTick() - S.tick;
+  if (n > 600 && !isKeeper) { resync("fell behind"); return; }
   if (n > 0) runSteps(Math.min(n, 300));
-  else if (n < -30) { baseTick = S.tick; baseTime = performance.now(); }
 }
-function setPaused(p) { paused = p; renderVeil(); }
-function keeperAlive() { return !!(keeperDoc && keeperDoc.exp > serverNow()); }
+function sleeping() { return mode === "live" && !isKeeper && hasState && (!beat || serverNow() - beat.wall > 10000); }
 
-/* ---------- keeper lease (transaction + instant release on disconnect) ---------- */
+/* ---------- keeper lease ---------- */
 function leaseValid() { return performance.now() < leaseUntil; }
 function othersHere() { return Object.keys(peers).some(t => t !== myTab); }
 async function leaseTick() {
-  if (mode !== "live" || leaseBusy || !online) return;
-  if (!isKeeper && document.hidden && othersHere()) return;     // don't grab the pool from a background tab
+  if (mode !== "live" || leaseBusy || !online || catching) return;
+  if (!isKeeper && document.hidden && othersHere()) return;
   if (!isKeeper && performance.now() - releasedAt < 4000) return;
   const now = performance.now();
   if (isKeeper ? now - lastLeaseTry < RENEW_MS : now - lastLeaseTry < TRY_MS) return;
   await tryLease();
 }
 async function tryLease() {
-  if (leaseBusy || !R.keeper || !online) return;
-  leaseBusy = true; lastLeaseTry = performance.now(); const t0 = performance.now(); const now = serverNow();
+  if (leaseBusy || !R.keeper || !online || catching) return;
+  leaseBusy = true; lastLeaseTry = performance.now(); const t0 = performance.now(), now = serverNow();
   try {
     const res = await R.keeper.transaction(cur => {
-      if (cur && cur.exp > now && cur.tab !== myTab) return;      // someone else holds it: abort
+      if (cur && cur.exp > now && cur.tab !== myTab) return;
       return { tab: myTab, key: myKey, exp: now + LEASE_TTL };
     }, undefined, false);
     const v = res.snapshot.val();
@@ -455,423 +768,580 @@ async function tryLease() {
   leaseBusy = false;
 }
 async function becomeKeeper() {
-  isKeeper = true; hashHist.clear(); catchingUp = true;
-  let d = null;
-  try { const snap = await R.state.once("value"); const v = snap.val(); d = v && v.json ? JSON.parse(v.json) : null; } catch (e) {}
-  if (!d || d.v !== 1) {
-    S = genesis((Math.random() * 4294967296) | 0, (d && d.epoch || 0) + 1);
+  isKeeper = true; catching = true; catchPct = 0; renderVeil();
+  const sv = await loadSave();
+  if (!sv) {
+    const ep = await R.epoch.once("value").then(s => s.val() || 0).catch(() => 0);
+    S = genesis((Math.random() * 4294967296) | 0, ep + 1); S.seq = 0; logMap.clear();
     addLog(S, "{0} filled a new pool", [myKey]);
+    R.epoch.set(S.epoch).catch(() => {});
   } else {
-    S = unpack(d);
-    const gap = Math.max(0, serverNow() - (d.wall || serverNow())), gapTicks = Math.floor(gap / TICK_MS), prev = d.kKey;
+    S = unpack(sv.d);
+    await fetchLogAfter(S.seq);
+    const bt = await R.beat.once("value").then(s => s.val()).catch(() => null);
+    let lastTick = S.tick, lastWall = sv.wall, prev = sv.d.kKey;
+    if (bt && bt.epoch === S.epoch && bt.tick >= S.tick) { lastTick = bt.tick; lastWall = bt.wall; prev = bt.kKey || prev; }
+    const gap = Math.max(0, serverNow() - lastWall), gapTicks = Math.floor(gap / TICK_MS), ran = lastTick - S.tick;
+    let lastLogAt = 0; for (const e of logMap.values()) if (e.seq > S.seq) lastLogAt = Math.max(lastLogAt, e.at);
+    const n = Math.max(ran + (gap <= HANDOVER_GAP ? gapTicks : Math.min(gapTicks, CAP)), lastLogAt - S.tick);
+    await catchUp(n);
     if (gap <= HANDOVER_GAP) {
-      runSteps(gapTicks);
       S.lastHandover = { from: prev || null, to: myKey, t: S.tick, ms: gap };
-      if (prev === myKey) addLog(S, "Keeper moved to another tab of {0} (" + (gap / 1000).toFixed(1) + " s gap, caught up)", [myKey]);
-      else addLog(S, "{1} took over keeping the pool from {0} (" + (gap / 1000).toFixed(1) + " s gap, caught up)", [prev || "?", myKey]);
+      addLog(S, prev === myKey ? "Keeper moved to another tab of {0}" : "{1} took over keeping the pool from {0}", [prev || "?", myKey]);
     } else {
-      const n = Math.min(gapTicks, CAP);
-      runSteps(n);
       S.lastSleep = { ms: gap, ticks: n, capped: gapTicks > CAP, t: S.tick, by: myKey };
-      addLog(S, "Pool slept " + fmtDur(gap) + " with nobody here. {0} woke it and fast-forwarded " + n.toLocaleString() + " ticks" + (gapTicks > CAP ? " (the cap)" : ""), [myKey]);
+      addLog(S, "The pool slept " + fmtDur(gap) + " with nobody here. {0} woke it" + (gapTicks > CAP ? " and fast-forwarded 2 pool days (the cap)" : " and caught up"), [myKey]);
     }
   }
-  catchingUp = false;
-  S.kKey = myKey; baseTick = S.tick; baseTime = performance.now(); hasState = true; setPaused(false);
-  writeCheckpoint(); renderAll(); presence(true);
+  kSeq = S.seq; lastAt = S.tick;
+  for (const e of logMap.values()) { kSeq = Math.max(kSeq, e.seq); lastAt = Math.max(lastAt, e.at); }
+  catching = false; S.kKey = myKey; baseTick = S.tick; baseTime = performance.now(); hasState = true;
+  await writeSave(true); writeBeat();
+  if (!inboxOn) { inboxOn = true; R.inbox.on("child_added", s => handleIn(s.key, s.val())); }
+  renderAll(); presence(true);
+}
+function catchUp(n) {
+  return new Promise(res => {
+    let done = 0;
+    const chunk = () => {
+      const k = Math.min(1500, n - done);
+      for (let i = 0; i < k; i++) step(S, dueFor());
+      done += k; catchPct = n ? done / n : 1; renderVeil();
+      if (done < n) setTimeout(chunk, 0); else { prevPos = new Map(); res(); }
+    };
+    function dueFor() {
+      const due = []; let s = S.seq;
+      for (;;) { const e = logMap.get(s + 1); if (!e || e.at > S.tick + 1) break; due.push(e); s++; }
+      if (due.length) S.seq = due[due.length - 1].seq;
+      return due;
+    }
+    chunk();
+  });
 }
 function demote(why) {
   if (!isKeeper) return;
-  isKeeper = false; leaseUntil = 0; lastSnapLocal = performance.now();
+  isKeeper = false; leaseUntil = 0;
+  if (inboxOn) { R.inbox.off("child_added"); inboxOn = false; }
   try { R.keeper.onDisconnect().cancel(); } catch (e) {}
   if (why) toast(why + " — you're following now");
-  renderAll(); presence(true);
+  hashHist.clear(); renderAll(); presence(true);
 }
-async function release() {                   // hand the pool over on purpose (tab hidden)
-  if (!isKeeper) return;
-  while (writing) await new Promise(r => setTimeout(r, 50));
-  await writeCheckpoint();
+async function release() {
+  if (!isKeeper || catching) return;
+  await writeSave(true);
   try { await R.keeper.transaction(cur => (cur && cur.tab === myTab ? null : undefined), undefined, false); } catch (e) {}
   releasedAt = performance.now(); demote(null);
 }
-async function writeCheckpoint() {
-  if (!isKeeper || !R.state) return;
-  if (writing) { cpPending = true; return; }
-  if (!leaseValid()) return;
-  writing = true;
-  const body = pack(S); body.wall = serverNow(); body.kTab = myTab; body.kKey = myKey;
-  const json = JSON.stringify(body);
-  const del = toDelete.filter(x => x.t <= body.tick); toDelete = toDelete.filter(x => x.t > body.tick);
+function handleIn(id, v) {
+  count(v);
+  R.inbox.child(id).remove().catch(() => {});
+  if (!isKeeper || catching) return;
+  if (!v || typeof v.k !== "string" || v.k.length > 120 || !Array.isArray(v.a) || !v.a.length || v.a.length > 8) return;
+  let size = 0; try { size = JSON.stringify(v.a).length; } catch (e) { return; }
+  if (size > 1500) return;
+  const at = Math.max(v.at | 0, S.tick + 4, lastAt); lastAt = at;
+  const seq = ++kSeq, e = { k: v.k, a: v.a, at, n: typeof v.n === "string" ? v.n.slice(0, 24) : "" };
+  logMap.set(seq, { seq, ...e });
+  R.log.child(pad(seq)).set(e).catch(() => {});
+}
+function writeBeat() {
+  if (!isKeeper || !leaseValid()) return;
+  R.beat.set({ tick: S.tick, h: hashOf(S), wall: serverNow(), kTab: myTab, kKey: myKey, epoch: S.epoch }).catch(() => {});
+}
+async function writeSave(force) {
+  if (!isKeeper || (!leaseValid() && !force)) return;
+  if (saving) return; saving = true;
   try {
-    await R.state.set({ json, tick: body.tick, kTab: myTab, epoch: body.epoch });
-    cpSent++; lastCpAt = performance.now(); lastCpTick = body.tick; lastCpBytes = json.length;
-    if (del.length) { const up = {}; for (const x of del) up[x.id] = null; R.actions.update(up).catch(() => {}); }
-  } catch (e) { toDelete = del.concat(toDelete); toast("Couldn't save the pool (" + (e && e.code || "error") + ")"); }
-  writing = false;
-  if (cpPending) { cpPending = false; writeCheckpoint(); }
+    const d = pack(S); d.kKey = myKey;
+    const json = JSON.stringify(d), z = await gz(json);
+    await R.save.set({ z, tick: d.tick, seq: d.seq, wall: serverNow(), kTab: myTab, epoch: d.epoch, n: json.length });
+    saveBytes = z.length;
+    if (prevSaveSeq > prunedTo) { const up = {}; const from = Math.max(prunedTo + 1, prevSaveSeq - 1999); for (let q = from; q <= prevSaveSeq; q++) up[pad(q)] = null; prunedTo = prevSaveSeq; R.log.update(up).catch(() => {}); }
+    prevSaveSeq = lastSaveSeq; lastSaveSeq = d.seq;
+  } catch (e) { toast("Couldn't save the pool (" + (e && e.code || e && e.message || "error") + ")"); }
+  saving = false;
 }
 
-/* ---------- followers: snap to checkpoints, check prediction ---------- */
-function onState(snap) {
-  const v = snap.val();
-  if (!v || !v.json) { if (!isKeeper) { hasState = false; setPaused(true); } return; }
-  if (isKeeper && v.kTab === myTab) return;
-  let d; try { d = JSON.parse(v.json); } catch (e) { return; }
-  if (!d || d.v !== 1) return;
+/* ---------- compression ---------- */
+async function gz(str) {
+  if (typeof CompressionStream === "undefined") return "J:" + str;
+  const buf = await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+  const b = new Uint8Array(buf); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return "G:" + btoa(s);
+}
+async function gunz(z) {
+  if (z.startsWith("J:")) return z.slice(2);
+  const bin = atob(z.slice(2)), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+async function loadSave() {
+  try {
+    const snap = await R.save.once("value"); const v = snap.val(); if (!v || !v.z) return null;
+    bytes += v.z.length;
+    const d = JSON.parse(await gunz(v.z)); if (!d || d.v !== 2) return null;
+    return { d, wall: v.wall || 0 };
+  } catch (e) { return null; }
+}
+async function fetchLogAfter(seq) {
+  try {
+    const snap = await R.log.orderByKey().startAt(pad(seq + 1)).once("value");
+    snap.forEach(c => { addLogEntry(c.key, c.val()); });
+  } catch (e) {}
+}
+function addLogEntry(key, v) {
+  const seq = parseInt(key, 10);
+  if (!v || !Array.isArray(v.a) || !(seq > 0)) return null;
+  const e = { seq, k: String(v.k), a: v.a, at: v.at | 0, n: v.n || "" };
+  logMap.set(seq, e); return e;
+}
+
+/* ---------- followers ---------- */
+async function resync(why) {
+  if (resyncing || isKeeper) return;
+  resyncing = true; resyncs++; lastResyncWhy = why || "";
+  const sv = await loadSave();
+  if (sv) {
+    S = unpack(sv.d); hasState = true; await fetchLogAfter(S.seq); hashHist.clear(); pendingChecks.clear(); prevPos = new Map();
+    const n = targetTick() - S.tick;
+    if (n > 0) { resyncing = false; runSteps(Math.min(n, 4000)); }
+  }
+  resyncing = false; renderAll();
+}
+function onBeat(snap) {
+  const v = snap.val(); count(v); if (!v) return;
   if (isKeeper) {
-    if (d.epoch !== S.epoch) { S = unpack(d); S.kKey = myKey; baseTick = S.tick; baseTime = performance.now(); store.clear(); renderAll(); return; }
-    if ((d.wall || 0) < serverNow() - 4000) return;
-    demote("Another player is keeping the pool");
+    if (v.kTab !== myTab && v.wall > serverNow() - 4000 && !catching) demote("Another player is keeping the pool");
+    return;
   }
-  const nowL = performance.now();
-  if (prevCpRecvAt) lastCpGap = nowL - prevCpRecvAt; prevCpRecvAt = nowL;
-  cpRecv++; lastSnapLocal = nowL; lastCpTick = d.tick; lastCpBytes = v.json.length; lastCpAt = nowL;
-  if (hasState && d.epoch === S.epoch && hashHist.has(d.tick)) {
-    const ok = hashHist.get(d.tick) === hashOf(unpack(d));
-    predAll++; if (ok) predOk++; lastPred = { ok, tick: d.tick };
-  }
-  if (d.epoch !== S.epoch) { store.clear(); hashHist.clear(); predOk = predAll = 0; }
-  if (myLast && myLast.applied == null) { const hit = (d.applied || []).find(a => a.i === myLast.id); if (hit) myLast.applied = hit.t; }
-  const age = serverNow() - (d.wall || 0);
-  S = unpack(d); hasState = true;
-  if (age > 15000 && !keeperAlive()) { setPaused(true); baseTick = S.tick; baseTime = performance.now(); prevPos = new Map(); renderAll(); return; }
-  const lat = clamp(Math.round(age / TICK_MS), 0, 30);
-  baseTick = d.tick + lat; baseTime = performance.now();
-  hashHist.clear(); prevPos = new Map(); runSteps(lat);
-  if (paused) setPaused(false);
-  renderAll();
+  beat = v; beatAt = performance.now();
+  if (resyncing) return;
+  if (!hasState) { resync("joining"); return; }
+  if (v.epoch !== S.epoch) { logMap.clear(); resync("the pool was reset"); return; }
+  if (hashHist.has(v.tick)) compareCheck(v.tick, v.h);
+  else if (v.tick > S.tick) { pendingChecks.set(v.tick, v.h); if (pendingChecks.size > 20) pendingChecks.delete(pendingChecks.keys().next().value); if (v.tick > S.tick + 300) resync("fell behind"); }
 }
-function onAction(id, a) {
-  if (!a) return;
-  const act = { id, kind: a.kind, x: +a.x, y: +a.y, sp: a.sp | 0, k: String(a.k), at: a.at | 0 };
-  if (validAction(act)) store.set(id, act);
+function compareCheck(tick, h) {
+  checksAll++;
+  if (hashHist.get(tick) === h) checksOk++; else resync("check code didn't match");
+}
+function onLog(snap) {
+  const v = snap.val(); count(v);
+  const e = addLogEntry(snap.key, v);
+  if (!e || isKeeper || !hasState || resyncing) return;
+  if (e.seq > S.seq && e.at <= S.tick) resync("a tap arrived late");
 }
 
-/* ---------- player actions ---------- */
-async function sendAction(kind, x, y) {
-  if (mode !== "live") return;
-  if (!online) { toast("Offline — reconnecting…"); return; }
-  if (paused && !isKeeper) { toast("Waking the pool — try again in a second"); return; }
-  const now = performance.now(); if (now - lastSend < 700) { toast("One action at a time, please"); return; }
-  lastSend = now;
-  const ref = R.actions.push(), id = ref.key;
-  const a = { kind, x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100, sp: curSp, k: myKey, at: S.tick + LEAD };
-  store.set(id, { ...a, id }); myLast = { id, kind, sp: curSp, at: a.at, sent: S.tick, applied: null };
-  const t0 = performance.now();
-  try { await ref.set({ ...a, c: firebase.database.ServerValue.TIMESTAMP }); ackMs = performance.now() - t0; }
-  catch (e) { store.delete(id); myLast = null; toast("Couldn't send (" + (e && e.code || "error") + ")"); }
-  renderProof();
+/* ---------- sending taps ---------- */
+function act(a) {
+  if (mode !== "live") return false;
+  if (!online) { toast("Offline — reconnecting…"); return false; }
+  if (a.t !== "join" && !me()) { if (joinSent) toast("Joining the pool…"); else openFounders(); return false; }
+  if (a.t === "join") joinSent = true;
+  queue.push(a); return true;
 }
-function ping(x, y) {
-  if (!online) { toast("Offline — reconnecting…"); return; }
-  const t0 = performance.now(); const ref = R.pings.push();
-  ref.set({ x: Math.round(x), y: Math.round(y), k: myKey, t: firebase.database.ServerValue.TIMESTAMP })
-    .then(() => { pingRtt = performance.now() - t0; setTimeout(() => ref.remove().catch(() => {}), 4000); })
-    .catch(e => toast("Ping failed (" + (e && e.code) + ")"));
-}
-async function resetPool() {
-  if (performance.now() - resetArm > 3000) { resetArm = performance.now(); $("resetBtn").textContent = "Tap again to reset"; setTimeout(() => $("resetBtn").textContent = "Reset pool", 3000); return; }
-  resetArm = 0; $("resetBtn").textContent = "Reset pool";
-  const N = genesis((Math.random() * 4294967296) | 0, (S.epoch || 0) + 1);
-  addLog(N, "{0} reset the pool", [myKey]);
-  if (isKeeper) { S = N; S.kKey = myKey; baseTick = 0; baseTime = performance.now(); store.clear(); writeCheckpoint(); renderAll(); return; }
-  const body = pack(N); body.wall = serverNow(); body.kTab = "reset"; body.kKey = S.kKey;
-  try { await R.state.set({ json: JSON.stringify(body), tick: 0, kTab: "reset", epoch: body.epoch }); toast("Pool reset"); } catch (e) { toast("Reset failed"); }
+function flush() {
+  if (!queue.length || !R.inbox || !online) return;
+  const a = queue.splice(0, 8), n = myTab + "-" + (++nonce), at = S.tick + LEAD;
+  sentBatches.set(n, { sent: performance.now(), at });
+  R.inbox.push({ k: myKey, a, at, n }).catch(e => toast("Couldn't send (" + (e && e.code || "error") + ")"));
 }
 
 /* ---------- presence & names ---------- */
 function presence(force) {
   if (!R.me || !online) return;
-  const n = performance.now(); if (!force && n - presT < 120) return; presT = n;
-  R.me.set({ k: myKey, role: isKeeper ? "keeper" : "player", cx: cursor ? Math.round(cursor.x) : null, cy: cursor ? Math.round(cursor.y) : null, t: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+  const n = performance.now(); if (!force && n - presT < 250) return; presT = n;
+  R.me.set({ k: myKey, role: isKeeper ? "keeper" : "player", cx: cursor ? Math.round(cursor.x) : null, cy: cursor ? Math.round(cursor.y) : null }).catch(() => {});
 }
 function nameOf(key) {
   if (!key || key === "?") return "someone";
   if (key === "wild") return "Wild";
   if (key === myKey) return myName ? myName + " (you)" : "You";
   const p = players[key.slice(2)];
-  return (p && typeof p.name === "string" && p.name.trim()) ? p.name.trim().slice(0, 16) : "Player " + key.slice(2, 6);
+  return p && typeof p.name === "string" && p.name.trim() ? p.name.trim().slice(0, 16) : "Player " + key.slice(2, 6);
 }
 function colorOf(key) {
   if (key === "wild") return "#9fb8b4";
   let h = 0; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
-  return "hsl(" + (((h % 360) + 360) % 360) + " 70% 52%)";
+  return "hsl(" + (((h % 360) + 360) % 360) + " 72% 55%)";
 }
-function saveName(n) {
-  myName = n.trim().slice(0, 16); ls.set("tk-name", myName);
-  if (R.players && uid) R.players.child(uid).set({ name: myName }).catch(() => {});
-  renderAll();
+function saveName(n) { myName = n.trim().slice(0, 16); ls.set("tk-name", myName); if (R.players && uid) R.players.child(uid).set({ name: myName }).catch(() => {}); renderAll(); }
+
+/* ---------- events → visuals ---------- */
+function handleEvents(ev) {
+  const now = performance.now(), mi = meIdx();
+  for (const e of ev) {
+    if (e.k === "coin") fx.push({ k: "text", s: "🪙", x: e.x, y: e.y, t0: now });
+    else if (e.k === "born") fx.push({ k: "spark", x: e.x, y: e.y, t0: now, gold: e.shiny });
+    else if (e.k === "splash" || e.k === "egg") fx.push({ k: "ring", x: e.x, y: e.y, t0: now, c: "#e9fffb" });
+    else if (e.k === "call") fx.push({ k: "ring", x: e.x, y: e.y, t0: now, c: colorOf(S.owners[e.o]), big: 1 });
+    else if (e.k === "kill") fx.push({ k: "text", s: "✖", x: e.x, y: e.y, t0: now });
+    else if (e.k === "wash") fx.push({ k: "text", s: "🌊", x: e.x, y: e.y, t0: now });
+    else if (e.k === "clear") fx.push({ k: "text", s: e.o === mi ? "+1 🐚" : "🐚", x: e.x, y: e.y, t0: now });
+    else if (e.k === "flip") fx.push({ k: "text", s: { food: "🌿 food", shell: "+3 🐚", critter: "🦐 critter", rare: "✨ egg case!" }[e.what], x: e.x, y: e.y - 10, t0: now });
+    else if (e.k === "mate") fx.push({ k: "text", s: "💞", x: e.x, y: e.y, t0: now });
+    else if (e.k === "shoo") fx.push({ k: "text", s: "👏", x: e.x + (Math.random() - 0.5) * 20, y: e.y, t0: now });
+    else if (e.k === "gull") toast("🐦 A gull is circling — tap it together to chase it off!");
+    else if (e.k === "chased") toast("The gull flew off. Helpers get +1 ⭐ and +2 🐚");
+    else if (e.k === "gulldone") toast(e.n ? "The gull grabbed " + e.n + " animal" + (e.n > 1 ? "s" : "") : "The gull left empty-handed");
+    else if (e.k === "lowtide") toast("Low tide — egg cases refilled 🥚");
+    else if (e.k === "sunrise") toast("Sunrise — every survivor scores ⭐");
+    else if (e.k === "hatch") {
+      fx.push({ k: "burst", x: e.x, y: e.y, t0: now });
+      if (e.o === mi) showHatch(e);
+      else { const best = Math.max(0, ...e.tiers); if (best >= 2) toast(nameOf(S.owners[e.o]) + " hatched a " + TIERS[best] + " " + SPEC[e.s].n + (best === 3 ? " ✨" : "")); }
+    }
+  }
 }
 
 /* ============================================================
    Rendering
    ============================================================ */
 const cv = $("pool"), ctx = cv.getContext("2d");
-let scale = 1, dpr = 1, emo = [], emoSize = 0, rocks = null, rocksSeed = null;
-function resize() {
-  const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
-  scale = cv.width / W;
+let scale = 1, dpr = 1, emo = {};
+function resize() { const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); scale = cv.width / W; emo = {}; }
+function emoji(ch, px) {
+  const key = ch + px; if (emo[key]) return emo[key];
+  const c = document.createElement("canvas"); c.width = c.height = Math.ceil(px * 1.4);
+  const g = c.getContext("2d"); g.textAlign = "center"; g.textBaseline = "middle"; g.font = px + "px system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  g.fillText(ch, c.width / 2, c.height / 2 + px * 0.06); return (emo[key] = c);
 }
-function emoji(i, px) {
-  if (emoSize !== px) { emo = []; emoSize = px; }
-  if (!emo[i]) {
-    const c = document.createElement("canvas"); c.width = c.height = Math.ceil(px * 1.4);
-    const g = c.getContext("2d"); g.textAlign = "center"; g.textBaseline = "middle"; g.font = px + "px system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
-    g.fillText(SPEC[i].e, c.width / 2, c.height / 2 + px * 0.06); emo[i] = c;
-  }
-  return emo[i];
-}
-function makeRocks(seed) {
-  const T = { rng: [seed ^ 0x51ed, 7, 11, 13] }; for (let i = 0; i < 12; i++) rnd(T);
-  const out = [];
-  for (let i = 0; i < 9; i++) {
-    const edge = i % 4, u = rnd(T);
-    const x = edge === 0 ? u * W : edge === 1 ? W : edge === 2 ? u * W : 0, y = edge === 0 ? 0 : edge === 1 ? u * H : edge === 2 ? H : u * H;
-    out.push({ x, y, r: 14 + rnd(T) * 22, sq: 0.7 + rnd(T) * 0.5 });
-  }
-  return out;
-}
-function dayLight(t) { const ph = ((t + CLOCK0) % DAY) / DAY; return clamp(0.5 - 0.5 * Math.cos((ph - 0.04) * 2 * Math.PI) * 1.25 + 0.1, 0, 1); }
-function mixHex(a, b, k) {
-  const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16));
-  return "rgb(" + pa.map((v, i) => Math.round(v + (pb[i] - v) * k)).join(",") + ")";
-}
+function mix(a, b, k) { return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",") + ")"; }
+function dayLight(t) { const p = dayPhase(t); return clamp(0.5 - 0.5 * Math.cos((p - 0.03) * 2 * Math.PI) * 1.3 + 0.12, 0.08, 1); }
 function draw() {
-  const now = performance.now(), L = dayLight(S.tick), s = scale;
-  const g = ctx.createLinearGradient(0, 0, 0, cv.height);
-  g.addColorStop(0, mixHex("#0a2340", "#3fb3c2", L)); g.addColorStop(1, mixHex("#04121f", "#0f5f78", L));
-  ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.globalAlpha = 0.07 + 0.08 * L; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.2 * dpr;
-  for (let i = 0; i < 7; i++) {
-    ctx.beginPath();
-    for (let x = 0; x <= W; x += 10) { const y = (i + 0.5) * H / 7 + Math.sin(x * 0.05 + now / 1400 + i * 1.7) * 5; x ? ctx.lineTo(x * s, y * s) : ctx.moveTo(x * s, y * s); }
-    ctx.stroke();
-  }
+  const now = performance.now(), s = scale, t = S.tick, L = dayLight(t), tide = tideLevel(t);
+  const zoneCols = [[[40, 58, 66], [78, 104, 108]], [[30, 120, 140], [70, 186, 196]], [[14, 74, 112], [36, 128, 170]]];
+  const bounds = [0, 80, 220, W];
+  for (let z = 0; z < 3; z++) { ctx.fillStyle = mix(zoneCols[z][0], zoneCols[z][1], L); ctx.fillRect(bounds[z] * s, 0, (bounds[z + 1] - bounds[z]) * s + 1, cv.height); }
+  // low tide uncovers wet sand along the top of the shallows
+  const sand = 34 * (1 - tide);
+  if (sand > 1) { ctx.fillStyle = mix([70, 64, 50], [196, 178, 132], L); ctx.globalAlpha = 0.85; ctx.fillRect(80 * s, 0, 140 * s, sand * s); ctx.globalAlpha = 1; }
+  // surf foam lines
+  ctx.strokeStyle = "rgba(255,255,255," + (0.15 + 0.25 * tide) + ")"; ctx.lineWidth = 1.5 * dpr;
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); for (let y = 0; y <= H; y += 8) { const x = 224 + i * 12 + Math.sin(y * 0.08 + now / 700 + i) * 4 + 6 * tide * Math.sin(now / 1300); y ? ctx.lineTo(x * s, y * s) : ctx.moveTo(x * s, y * s); } ctx.stroke(); }
+  // crevice cracks
+  ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 2 * dpr;
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo((12 + i * 14) * s, 0); ctx.lineTo((20 + i * 12) * s, H * 0.4 * s); ctx.lineTo((8 + i * 15) * s, H * s); ctx.stroke(); }
+  // murk and currents
+  for (const m of S.murk) { const k = clamp((m.until - t) / 300, 0, 1); ctx.fillStyle = "rgba(110,86,52," + (0.32 * k) + ")"; ctx.beginPath(); ctx.arc(m.x * s, m.y * s, m.r * s, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 2 * dpr;
+  for (const c of S.cur) { const k = (c.until - t) / 40, off = (now / 40) % 12; for (let d = off; d < c.L; d += 12) { const x = c.x1 + c.ux * d, y = c.y1 + c.uy * d; ctx.globalAlpha = k * 0.8; ctx.beginPath(); ctx.moveTo(x * s, y * s); ctx.lineTo((x + c.ux * 5) * s, (y + c.uy * 5) * s); ctx.stroke(); } }
   ctx.globalAlpha = 1;
-  if (rocksSeed !== S.seed) { rocks = makeRocks(S.seed | 0); rocksSeed = S.seed; }
-  ctx.fillStyle = mixHex("#16222a", "#4f5f5a", L);
-  for (const r of rocks) { ctx.beginPath(); ctx.ellipse(r.x * s, r.y * s, r.r * s, r.r * r.sq * s, 0, 0, Math.PI * 2); ctx.fill(); }
-  ctx.fillStyle = "#8be37a";
-  for (const f of S.food) { ctx.beginPath(); ctx.arc(f[0] * s, f[1] * s, 1.6 * s, 0, Math.PI * 2); ctx.fill(); }
-  const done = new Set(S.applied.map(a => a.i));
-  ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.lineWidth = 2 * dpr; ctx.font = "600 " + (11 * dpr) + "px 'IBM Plex Mono',monospace"; ctx.textAlign = "center";
-  for (const a of store.values()) {
-    if (done.has(a.id) || a.at <= S.tick) continue;
-    const k = (a.at - S.tick) / LEAD;
-    ctx.strokeStyle = colorOf(a.k); ctx.beginPath(); ctx.arc(a.x * s, a.y * s, (6 + 10 * clamp(k, 0, 1)) * s, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = "#ffffff"; ctx.fillText("t" + a.at, a.x * s, (a.y - 18) * s);
+  // rocks
+  const RK = rockLayout(S.seed | 0);
+  RK.forEach((r, i) => {
+    const ready = S.rocks[i] <= t;
+    ctx.fillStyle = ready ? mix([60, 66, 64], [128, 128, 118], L) : mix([34, 38, 38], [82, 84, 80], L);
+    ctx.beginPath();
+    for (let a = 0; a <= 12; a++) { const an = a / 12 * Math.PI * 2, rr = r.r * (0.85 + 0.15 * Math.sin(an * 3 + i)); a ? ctx.lineTo((r.x + Math.cos(an) * rr) * s, (r.y + Math.sin(an) * rr * 0.8) * s) : ctx.moveTo((r.x + Math.cos(an) * rr) * s, (r.y + Math.sin(an) * rr * 0.8) * s); }
+    ctx.fill();
+    if (!ready) { const k = (S.rocks[i] - t) / 1800; ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(r.x * s, r.y * s, (r.r + 3) * s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke(); }
+  });
+  // food
+  for (const f of S.food) { ctx.fillStyle = f[2] ? "#ff9d8a" : "#8be37a"; if (f[2]) { ctx.beginPath(); ctx.arc(f[0] * s, f[1] * s, 1.7 * s, 0, Math.PI * 2); ctx.fill(); } else ctx.fillRect((f[0] - 1.4) * s, (f[1] - 1.4) * s, 2.8 * s, 2.8 * s); }
+  // debris
+  for (const d of S.debris) { const im = emoji(["🧴", "🥤", "🪢"][d.kind] || "🧴", Math.round(11 * s)); ctx.drawImage(im, d.x * s - im.width / 2, d.y * s - im.height / 2); }
+  // scheduled taps (everyone's), counting down to their tick
+  ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.lineWidth = 2 * dpr;
+  for (const e of logMap.values()) {
+    if (e.seq <= S.seq || e.at <= t) continue;
+    for (const a of e.a) if ((a.t === "egg" || a.t === "feed" || a.t === "call") && typeof a.x === "number") {
+      const k = clamp((e.at - t) / LEAD, 0, 1); ctx.strokeStyle = colorOf(e.k); ctx.beginPath(); ctx.arc(a.x * s, a.y * s, (5 + 9 * k) * s, 0, Math.PI * 2); ctx.stroke();
+    }
   }
   ctx.setLineDash([]);
-  const fr = clamp((now - lastStepAt) / TICK_MS, 0, 1), px = Math.round(13 * s);
-  for (const c of S.cr) {
-    const p = prevPos.get(c.id), x = p ? p[0] + (c.x - p[0]) * fr : c.x, y = p ? p[1] + (c.y - p[1]) * fr : c.y;
-    const rr = (SPEC[c.s].r * c.g + 3) * s, key = S.owners[c.o];
-    ctx.globalAlpha = c.o === 0 ? 0.25 : 0.85; ctx.fillStyle = colorOf(key);
-    ctx.beginPath(); ctx.arc(x * s, y * s, rr, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-    const im = emoji(c.s, px), sz = im.width * (0.6 + 0.4 * c.g);
-    ctx.drawImage(im, x * s - sz / 2, y * s - sz / 2, sz, sz);
+  // eggs
+  for (const eg of S.eggs) {
+    const k = clamp((eg.hatch - t) / 100, 0, 1), c = colorOf(S.owners[eg.o]);
+    ctx.fillStyle = "#2a1f2b"; ctx.strokeStyle = c; ctx.lineWidth = 2.5 * dpr;
+    ctx.beginPath(); ctx.ellipse(eg.x * s, eg.y * s, 6 * s, 4.2 * s, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(eg.x * s, eg.y * s, 9 * s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke();
   }
-  for (let i = fx.length - 1; i >= 0; i--) {
-    const e = fx[i], age = (now - e.t0) / 1000;
-    if (age > 1.4) { fx.splice(i, 1); continue; }
-    ctx.globalAlpha = 1 - age / 1.4;
-    if (e.k === "ping") { ctx.strokeStyle = e.c; ctx.lineWidth = 3 * dpr; ctx.beginPath(); ctx.arc(e.x * s, e.y * s, (4 + age * 40) * s, 0, Math.PI * 2); ctx.stroke(); }
-    else if (e.k === "splash") { ctx.strokeStyle = "#e9fffb"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(e.x * s, e.y * s, (3 + age * 22) * s, 0, Math.PI * 2); ctx.stroke(); }
-    else if (e.k === "coin") { ctx.font = (12 * s) + "px system-ui"; ctx.fillText("🪙", e.x * s, (e.y - 8 - age * 14) * s); }
-    else if (e.k === "spark") { ctx.fillStyle = "#fff7c2"; for (let j = 0; j < 4; j++) { const an = j * 1.57 + age * 3; ctx.beginPath(); ctx.arc((e.x + Math.cos(an) * age * 10) * s, (e.y + Math.sin(an) * age * 10) * s, 1.2 * s, 0, Math.PI * 2); ctx.fill(); } }
+  // animals
+  const fr = clamp((now - lastStepAt) / TICK_MS, 0, 1), mi = meIdx();
+  for (const a of S.an) {
+    const p = prevPos.get(a.id), x = p ? p[0] + (a.x - p[0]) * fr : a.x, y = p ? p[1] + (a.y - p[1]) * fr : a.y;
+    const sp = SPEC[a.s], rr = (sp.r * a.sz * 0.7 + 3) * s, key = S.owners[a.o];
+    if (a.shiny) { ctx.fillStyle = "rgba(255,214,90,0.55)"; ctx.beginPath(); ctx.arc(x * s, y * s, rr + 3 * s, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = a.o === 0 ? 0.22 : a.o === mi ? 0.9 : 0.7; ctx.fillStyle = colorOf(key);
+    ctx.beginPath(); ctx.arc(x * s, y * s, rr, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    if (a.id === selected) { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(x * s, y * s, rr + 4 * s, 0, Math.PI * 2); ctx.stroke(); }
+    const im = emoji(sp.e, Math.round(11 * s * (0.75 + 0.3 * a.sz)));
+    ctx.drawImage(im, x * s - im.width / 2, y * s - im.height / 2);
+  }
+  // gull
+  if (S.gull) {
+    const G = S.gull; ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.beginPath(); ctx.ellipse(G.tx * s, G.ty * s, 26 * s, 12 * s, 0, 0, Math.PI * 2); ctx.fill();
+    const im = emoji("🐦", Math.round(22 * s)); ctx.drawImage(im, G.x * s - im.width / 2, (G.y - 10) * s - im.height / 2);
+    ctx.fillStyle = "#ffffff"; for (let i = 0; i < G.need; i++) { ctx.globalAlpha = i < G.hp ? 1 : 0.25; ctx.beginPath(); ctx.arc((G.x - G.need * 2.5 + i * 5) * s, (G.y + 6) * s, 1.8 * s, 0, Math.PI * 2); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
-  ctx.font = "700 " + (11 * dpr) + "px 'Baloo 2',system-ui"; ctx.textAlign = "left";
+  // night
+  if (L < 0.5) { ctx.fillStyle = "rgba(4,10,30," + (0.5 - L) * 0.9 + ")"; ctx.fillRect(0, 0, cv.width, cv.height); }
+  // drag preview
+  if (drag && drag.moved) { ctx.strokeStyle = drag.mate ? "#ffd6e7" : "rgba(255,255,255,0.8)"; ctx.lineWidth = 2.5 * dpr; ctx.setLineDash(drag.mate ? [3 * dpr, 4 * dpr] : []); ctx.beginPath(); ctx.moveTo(drag.x0 * s, drag.y0 * s); ctx.lineTo(drag.x1 * s, drag.y1 * s); ctx.stroke(); ctx.setLineDash([]); }
+  // effects
+  ctx.textAlign = "center";
+  for (let i = fx.length - 1; i >= 0; i--) {
+    const e = fx[i], age = (now - e.t0) / 1000; if (age > 1.4) { fx.splice(i, 1); continue; }
+    ctx.globalAlpha = 1 - age / 1.4;
+    if (e.k === "ring") { ctx.strokeStyle = e.c; ctx.lineWidth = (e.big ? 3 : 2) * dpr; ctx.beginPath(); ctx.arc(e.x * s, e.y * s, (3 + age * (e.big ? 45 : 22)) * s, 0, Math.PI * 2); ctx.stroke(); }
+    else if (e.k === "text") { ctx.font = "700 " + Math.round(10 * s) + "px system-ui"; ctx.fillStyle = "#ffffff"; ctx.fillText(e.s, e.x * s, (e.y - 6 - age * 14) * s); }
+    else if (e.k === "spark" || e.k === "burst") { ctx.fillStyle = e.gold ? "#ffd65a" : "#fff7c2"; const n = e.k === "burst" ? 10 : 4; for (let j = 0; j < n; j++) { const an = j * Math.PI * 2 / n + age * 2; ctx.beginPath(); ctx.arc((e.x + Math.cos(an) * age * (e.k === "burst" ? 26 : 10)) * s, (e.y + Math.sin(an) * age * (e.k === "burst" ? 26 : 10)) * s, 1.4 * s, 0, Math.PI * 2); ctx.fill(); } }
+    ctx.globalAlpha = 1;
+  }
+  // other players' fingers
+  ctx.font = "700 " + Math.round(9 * s) + "px 'Baloo 2',system-ui"; ctx.textAlign = "left";
   for (const [tab, p] of Object.entries(peers)) {
     if (tab === myTab || !p || p.cx == null || !Number.isFinite(+p.cx)) continue;
     const key = typeof p.k === "string" ? p.k : "t:" + tab, x = clamp(+p.cx, 0, W) * s, y = clamp(+p.cy, 0, H) * s;
     ctx.strokeStyle = colorOf(key); ctx.lineWidth = 2.5 * dpr; ctx.beginPath(); ctx.arc(x, y, 7 * dpr, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = "#ffffff"; ctx.fillText(nameOf(key), x + 10 * dpr, y - 8 * dpr);
   }
-  ctx.textAlign = "center";
 }
 function frame() { simLoop(); draw(); requestAnimationFrame(frame); }
 
-function fmtClock(t) { const d = Math.floor((t + CLOCK0) / DAY) + 1, m = Math.floor(((t + CLOCK0) % DAY) / DAY * 1440); return "Day " + d + " · " + String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+/* ---------- panels ---------- */
+function fmtClock(t) { const d = Math.floor((t + CLOCK0) / DAY) + 1, m = Math.floor(dayPhase(t) * 1440); return "Day " + d + " · " + String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
 function fmtDur(ms) { const s = Math.round(ms / 1000); if (s < 90) return s + " s"; const m = Math.round(s / 60); if (m < 90) return m + " min"; const h = Math.floor(m / 60); if (h < 48) return h + " h " + (m % 60) + " min"; return Math.floor(h / 24) + " days"; }
+function fmtTicks(n) { const s = Math.max(0, Math.round(n / 10)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function ticksToLowTide(t) { const r = (TIDE / 2 - (t + TIDE0) % TIDE + TIDE) % TIDE; return r === 0 ? TIDE : r; }
 function fill(tpl, keys) { return tpl.replace(/\{(\d)\}/g, (_, i) => nameOf(keys[+i])); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-function renderHud() { $("clock").textContent = fmtClock(S.tick); $("tickTxt").textContent = "tick " + S.tick.toLocaleString(); }
-function renderVeil() {
-  const v = $("veil"); let msg = null, sub = "";
-  if (mode === "booting") { msg = "Connecting…"; sub = "Reaching the pool server"; }
-  else if (mode === "failed") { msg = "Couldn't reach the server"; sub = "Check your connection and reload"; }
-  else if (!isKeeper && paused) { msg = hasState ? "Waking the pool…" : "Opening the pool…"; sub = hasState ? "It slept while nobody was here" : "Loading the last checkpoint"; }
-  v.hidden = !msg; if (msg) { v.firstElementChild.firstChild.textContent = msg; v.querySelector("small").textContent = sub; }
-}
-function renderRole() {
-  const c = $("roleChip");
-  c.className = "chip" + (isKeeper ? " keeper" : "");
+function renderTop() {
+  const t = S.tick, tide = tideLevel(t), night = isNight(t);
+  $("clock").textContent = (night ? "🌙 " : "☀️ ") + fmtClock(t);
+  const falling = ((t + TIDE0) % TIDE) < TIDE / 2;
+  $("tide").textContent = "🌊 " + (tide > 0.66 ? "High" : tide < 0.33 ? "Low" : "Mid") + (falling ? " ↓" : " ↑") + " · low in " + fmtTicks(ticksToLowTide(t));
+  const p = me();
+  $("cases").textContent = p ? p.cases + "/" + CASE_MAX : "–"; $("shells").textContent = p ? String(p.shells) : "–"; $("score").textContent = p ? String(p.score) : "–";
+  $("oxyBar").style.width = Math.round(S.oxy * 100) + "%"; $("oxyBar").className = "bar" + (S.oxy < 0.3 ? " bad" : S.oxy < 0.6 ? " warn" : "");
+  $("bloomBar").style.width = Math.round(S.bloom / 2 * 100) + "%"; $("bloomBar").className = "bar bloom" + (S.bloom > 1 ? " bad" : S.bloom > 0.4 ? " warn" : "");
+  const price = p ? extraPrice(p) : 10;
+  const bb = $("buyBtn"); bb.textContent = "Buy 🥚 for " + price + " 🐚"; bb.disabled = !p || p.shells < price || p.cases >= 6;
+  const c = $("roleChip"); c.className = "chip" + (isKeeper ? " keeper" : "");
   c.textContent = mode === "failed" ? "Offline" : mode === "booting" ? "Connecting…" : !online ? "Reconnecting…" : isKeeper ? "👑 Keeper" : "Player";
   $("netDot").className = "dot" + (online ? " on" : "");
+  // egg species buttons
+  const box = $("eggSp"); if (p && box.dataset.f !== p.f.join(",")) { box.dataset.f = p.f.join(","); box.textContent = ""; for (const s of p.f) { const b = el("button", null, SPEC[s].e + " " + SPEC[s].n); b.dataset.sp = s; b.addEventListener("click", () => { eggSp = s; setTool("egg"); }); box.append(b); } if (eggSp < 0 || p.f.indexOf(eggSp) < 0) eggSp = p.f[0]; }
+  box.hidden = tool !== "egg" || !p;
+  box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.sp === eggSp)));
 }
-function renderPlayers() {
-  const box = $("players"); box.textContent = "";
-  const people = new Map();
-  people.set(myKey, { key: myKey, tabs: 0, keeper: isKeeper, me: true });
-  for (const [tab, p] of Object.entries(peers)) {
-    if (!p) continue;
-    const key = tab === myTab ? myKey : (typeof p.k === "string" ? p.k : "t:" + tab);
-    const e = people.get(key) || { key, tabs: 0, keeper: false, me: key === myKey };
-    e.tabs++; if (p.role === "keeper") e.keeper = true; people.set(key, e);
-  }
-  for (const e of people.values()) {
-    const d = el(e.me ? "button" : "div", "pl"); d.style.setProperty("--c", colorOf(e.key));
-    const nm = e.me ? (myName || "You") : nameOf(e.key);
-    d.append(el("i", null, nm.slice(0, 1).toUpperCase()));
-    if (e.keeper) d.append(el("span", null, "👑"));
-    d.append(el("span", null, e.me ? nm + " (you)" : nm));
-    if (e.tabs > 1) d.append(el("small", null, e.tabs + " tabs"));
-    if (e.me) { d.type = "button"; d.title = "Change nickname"; d.addEventListener("click", openName); }
-    box.append(d);
-  }
+function renderVeil() {
+  const v = $("veil"); let msg = null, sub = "";
+  if (mode === "booting") { msg = "Connecting…"; sub = "Reaching the pool"; }
+  else if (mode === "failed") { msg = "Couldn't reach the server"; sub = "Check your connection and reload"; }
+  else if (catching) { msg = "Catching up…"; sub = Math.round(catchPct * 100) + "% — replaying what happened while the pool was empty"; }
+  else if (!hasState) { msg = "Opening the pool…"; sub = "Loading the last save"; }
+  else if (sleeping()) { msg = "Waking the pool…"; sub = "Waiting for a keeper"; }
+  v.hidden = !msg; if (msg) { v.querySelector("b").textContent = msg; v.querySelector("small").textContent = sub; }
 }
+let boardSig = "";
 function renderBoard() {
+  const n = counts(S), rows = [];
+  for (let o = 1; o < S.owners.length; o++) { const p = S.pl[o]; if (!p) continue; rows.push({ k: S.owners[o], o, alive: n[o], p }); }
+  rows.sort((a, b) => b.p.score - a.p.score || b.alive - a.alive);
+  const sig = JSON.stringify(rows.map(r => [r.k, r.alive, r.p.score, r.p.born, r.p.rare, r.p.gulls])) + Object.keys(players).length;
+  if (sig === boardSig) return; boardSig = sig;
   const t = $("board"); t.textContent = "";
-  const head = el("tr"); for (const [h, n] of [["Player", 0], ["Alive", 1], ["Born", 1], ["Ate", 1], ["🪙 Won", 1]]) head.append(el("th", n ? "n" : null, h));
-  t.append(head);
-  const cnt = countOwners(S), per = S.owners.map(() => [0, 0, 0]);
-  for (const c of S.cr) per[c.o][c.s]++;
-  const rows = S.owners.map((k, i) => ({ k, i, alive: cnt[i], sc: S.scores[i] })).filter(r => r.k !== "wild" || r.alive);
-  rows.sort((a, b) => (a.k === "wild") - (b.k === "wild") || b.alive - a.alive || b.sc.b - a.sc.b);
+  const head = el("tr"); for (const [h, c] of [["Player", ""], ["⭐", "n"], ["Alive", "n"], ["Born", "n"], ["Rare", "n"], ["🐦", "n"]]) head.append(el("th", c, h)); t.append(head);
   for (const r of rows) {
-    const tr = el("tr"), td = el("td"); const sw = el("span", "sw"); sw.style.background = colorOf(r.k);
-    td.append(sw, document.createTextNode(nameOf(r.k)));
-    const mix = per[r.i].map((n, s) => n ? SPEC[s].e + n : "").filter(Boolean).join(" ");
-    if (mix) td.append(el("small", null, "  " + mix));
-    tr.append(td, el("td", "n", String(r.alive)), el("td", "n", String(r.sc.b)), el("td", "n", String(r.sc.f)), el("td", "n", String(r.sc.w)));
+    const tr = el("tr"), td = el("td"), sw = el("span", "sw"); sw.style.background = colorOf(r.k);
+    td.append(sw, document.createTextNode(nameOf(r.k)), el("small", null, " " + r.p.f.map(s => SPEC[s].e).join("")));
+    tr.append(td, el("td", "n", String(r.p.score)), el("td", "n", String(r.alive)), el("td", "n", String(r.p.born)), el("td", "n", String(r.p.rare)), el("td", "n", String(r.p.gulls)));
     t.append(tr);
   }
-  if (rows.length <= 1) { const tr = el("tr"), td = el("td", null, "Release a creature to get on the board."); td.colSpan = 5; td.style.color = "var(--muted)"; tr.append(td); t.append(tr); }
+  if (!rows.length) { const tr = el("tr"), td = el("td", null, "Nobody has joined yet."); td.colSpan = 6; tr.append(td); t.append(tr); }
 }
 let logSig = "";
 function renderLog() {
-  const last = S.log[S.log.length - 1];
-  const sig = S.log.length + ":" + (last ? last.t + last.m : "") + JSON.stringify(players).length;
+  const last = S.log[S.log.length - 1], sig = S.log.length + ":" + (last ? last.t + last.m : "") + Object.keys(players).length;
   if (sig === logSig) return; logSig = sig;
   const ul = $("log"); ul.textContent = "";
   for (let i = S.log.length - 1; i >= 0; i--) { const e = S.log[i], li = el("li"); li.append(el("time", null, fmtClock(e.t).replace("Day ", "D")), el("span", null, fill(e.m, e.k))); ul.append(li); }
   if (!S.log.length) ul.append(el("li", null, "Nothing yet."));
 }
-function item(state, title, value) {
-  const li = el("li"), st = el("span", "st " + state, state === "ok" ? "✓" : state === "bad" ? "!" : state === "wait" ? "…" : "–");
-  const body = el("div"); body.append(el("b", null, title), el("span", "v", value)); li.append(st, body); return li;
-}
+function item(state, title, value) { const li = el("li"), st = el("span", "st " + state, state === "ok" ? "✓" : state === "bad" ? "!" : state === "wait" ? "…" : "–"), b = el("div"); b.append(el("b", null, title), el("span", "v", value)); li.append(st, b); return li; }
 function renderProof() {
-  const ol = $("proof"); ol.textContent = ""; const live = mode === "live", now = performance.now();
-  const others = Object.entries(peers).filter(([t]) => t !== myTab);
-  ol.append(item(hasState && !paused ? "ok" : "wait", "One pool, one clock", fmtClock(S.tick) + " · tick " + S.tick.toLocaleString() + " — compare this number on two screens"));
-  let kTxt;
-  if (!live) kTxt = "Connecting…";
-  else if (isKeeper) kTxt = "You are keeping the pool · if this tab closes or goes to the background, the next player takes over in about a second";
-  else kTxt = keeperAlive() ? "Keeper: " + nameOf(keeperDoc.key) + " · you follow" : "No keeper right now — one is being chosen";
-  ol.append(item(live && (isKeeper || keeperAlive()) ? "ok" : "wait", "Exactly one keeper", kTxt));
-  ol.append(item(lastCpAt ? "ok" : "wait", "Shared checkpoints", lastCpAt ? (isKeeper ? "Written " + cpSent : "Received " + cpRecv) + " · last at tick " + lastCpTick.toLocaleString() + ", " + ((now - lastCpAt) / 1000).toFixed(1) + " s ago · " + (lastCpBytes / 1024).toFixed(1) + " KB · every " + CP_EVERY / 10 + " s" : "None yet"));
-  ol.append(item(isKeeper || !predAll ? "na" : predOk === predAll || (lastPred && lastPred.ok) ? "ok" : "bad", "Players predict exactly",
-    isKeeper ? "You are the keeper — this check runs on the other screens" : predAll ? predOk + " of " + predAll + " checkpoints matched this screen's own simulation bit-for-bit" + (predOk < predAll ? " (a miss = an action reached the keeper late; this screen snapped back)" : "") : "Waiting for two checkpoints…"));
-  let aTxt = "Tap the pool to try", aSt = "na";
-  if (myLast) {
-    const nm = myLast.kind === "rel" ? SPEC[myLast.sp].n : "food";
-    if (myLast.applied == null) { aSt = "wait"; aTxt = "Your " + nm + ": sent at tick " + myLast.sent + ", lands at tick " + myLast.at + (S.tick >= myLast.at ? " · waiting for the keeper's confirmation" : " (" + ((myLast.at - S.tick) / 10).toFixed(1) + " s)"); }
-    else { const late = myLast.applied - myLast.at; aSt = late <= 0 ? "ok" : "bad"; aTxt = "Your " + nm + ": scheduled tick " + myLast.at + " · keeper applied tick " + myLast.applied + (late <= 0 ? " — on time" : " — late by " + late + " ticks"); }
-    if (ackMs != null) aTxt += " · server took it in " + Math.round(ackMs) + " ms";
-  }
-  ol.append(item(aSt, "Actions land on a shared tick", aTxt));
-  const ho = S.lastHandover;
-  ol.append(item(ho ? "ok" : "na", "Keeper handover", ho ? (ho.from && ho.from !== ho.to ? nameOf(ho.from) + " → " + nameOf(ho.to) : "Moved to " + nameOf(ho.to)) + " at tick " + ho.t.toLocaleString() + " · gap " + (ho.ms / 1000).toFixed(1) + " s, re-simulated, nothing lost" : "Not yet — close the 👑 tab while another is open"));
-  const sl = S.lastSleep;
-  ol.append(item(sl ? "ok" : "na", "Pauses when empty, capped catch-up", sl ? "Slept " + fmtDur(sl.ms) + " · fast-forwarded " + sl.ticks.toLocaleString() + " ticks" + (sl.capped ? " (capped at " + CAP / DAY + " pool days)" : "") + " · woken by " + nameOf(sl.by) : "Not yet — close every tab, come back in a minute"));
-  let cTxt = online ? "Live" : mode === "live" ? "Reconnecting…" : "—";
-  if (online && pingRtt != null) cTxt += " · last ping round trip " + Math.round(pingRtt) + " ms";
-  else if (online) cTxt += " · try 📍 Ping to measure the round trip";
-  if (!isKeeper && lastCpGap != null) cTxt += " · checkpoints arriving every " + (lastCpGap / 1000).toFixed(1) + " s";
-  cTxt += " · " + others.length + " other tab" + (others.length === 1 ? "" : "s") + " here";
-  if (!authOk && mode === "live") cTxt += " · anonymous sign-in is off (" + (authErr || "unknown") + "), using a device id";
-  ol.append(item(online ? (lastCpGap == null || lastCpGap < 9000 ? "ok" : "bad") : "wait", "Live connection", cTxt));
+  if ($("hood").open === false) return;
+  const ol = $("proof"); ol.textContent = ""; const mins = Math.max(0.1, (performance.now() - bootAt) / 60000);
+  const kAlive = keeperDoc && keeperDoc.exp > serverNow();
+  ol.append(item(hasState && !sleeping() ? "ok" : "wait", "Shared clock", fmtClock(S.tick) + " · tick " + S.tick.toLocaleString()));
+  ol.append(item(isKeeper || kAlive ? "ok" : "wait", "Keeper", isKeeper ? "You are keeping the pool" : kAlive ? nameOf(keeperDoc.key) + " is keeping the pool" : "Choosing a keeper…"));
+  ol.append(item(isKeeper ? "na" : !checksAll ? "wait" : checksOk === checksAll ? "ok" : "bad", "Check codes", isKeeper ? "Other phones compare their pool with yours every 2 s" : checksAll ? checksOk + " of " + checksAll + " matched · " + resyncs + " resync" + (resyncs === 1 ? "" : "s") + (lastResyncWhy ? " (last: " + lastResyncWhy + ")" : "") : "Waiting…"));
+  ol.append(item(lastTapMs == null ? "na" : lastTapLate ? "bad" : "ok", "Your taps", lastTapMs == null ? "Tap the pool to measure" : "Last tap landed " + (lastTapMs / 1000).toFixed(2) + " s after you tapped" + (lastTapLate ? ", " + lastTapLate + " ticks late" : ", on its tick")));
+  const rateOk = mins >= 2, perHour = bytes / 1024 / 1024 / mins * 60;
+  ol.append(item(!rateOk ? "wait" : perHour < 3.5 ? "ok" : "bad", "Data downloaded", (bytes / 1024).toFixed(0) + " KB this session · " + (rateOk ? "≈ " + perHour.toFixed(1) + " MB/hour" : "rate shown after 2 minutes") + (saveBytes ? " · last save " + (saveBytes / 1024).toFixed(1) + " KB" : "")));
+  ol.append(item(online ? "ok" : "wait", "Connection", (online ? "Live" : "Reconnecting…") + " · " + Object.keys(peers).length + " tab" + (Object.keys(peers).length === 1 ? "" : "s") + " open" + (!authOk && mode === "live" ? " · anonymous sign-in off (" + authErr + ")" : "")));
+  if (S.lastHandover) ol.append(item("ok", "Last handover", nameOf(S.lastHandover.from) + " → " + nameOf(S.lastHandover.to) + " after a " + (S.lastHandover.ms / 1000).toFixed(1) + " s gap"));
+  if (S.lastSleep) ol.append(item("ok", "Last sleep", "Empty for " + fmtDur(S.lastSleep.ms) + ", caught up " + S.lastSleep.ticks.toLocaleString() + " ticks"));
 }
-function renderAll() { renderHud(); renderRole(); renderVeil(); renderPlayers(); renderBoard(); renderLog(); renderProof(); $("adminRow").hidden = !(admin && mode === "live"); }
+function renderCard() {
+  const box = $("card"); const a = S.an.find(x => x.id === selected);
+  if (!a) { box.hidden = true; return; }
+  box.hidden = false;
+  const sp = SPEC[a.s], g = a.g, av = i => (g[i] + g[i + 1]) / 2;
+  $("cardTitle").textContent = sp.e + " " + sp.n + (a.shiny ? " ✨" : "");
+  $("cardSub").textContent = nameOf(S.owners[a.o]) + " · " + TIERS[a.tier] + " · " + PATTERNS[a.pat] + " · " + ZONES[zoneOf(a.x)] + " · " + (a.a < sp.mature ? "young" : "adult");
+  const bars = $("cardGenes"); bars.textContent = "";
+  ["Size", "Speed", "Shell", "Heat tolerance", "Appetite"].forEach((n, j) => {
+    const row = el("div", "gene"), v = av(j * 2); row.append(el("span", null, n));
+    const bar = el("i"); const fillEl = el("b"); fillEl.style.width = Math.round(v * 100) + "%"; if (v > 0.8) fillEl.className = "top"; bar.append(fillEl); row.append(bar); bars.append(row);
+  });
+  const eb = $("cardEnergy"); eb.style.width = Math.round(clamp(a.e / sp.maxE, 0, 1) * 100) + "%";
+}
+function renderAll() { renderTop(); renderVeil(); renderBoard(); renderLog(); renderProof(); renderCard(); $("adminRow").hidden = !(admin && mode === "live"); }
 
 let toastT = 0;
-function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
+let hatchT = 0;
+function showHatch(e) {
+  const box = $("hatch"); box.hidden = false; const list = $("hatchList"); list.textContent = "";
+  $("hatchTitle").textContent = "Your egg case hatched " + e.tiers.length + " " + SPEC[e.s].n + (e.tiers.length === 1 ? "" : "s");
+  e.tiers.forEach((t, i) => { const li = el("li", "tier t" + t); li.append(el("span", null, SPEC[e.s].e), el("b", null, TIERS[t] + (t === 3 ? " ✨" : ""))); li.addEventListener("click", () => { selected = e.ids[i]; box.hidden = true; renderCard(); }); list.append(li); });
+  clearTimeout(hatchT); hatchT = setTimeout(() => box.hidden = true, 5000);
+}
+
+/* ---------- tips (3 short ones) ---------- */
+const TIPS = [
+  "Pick 🥚 Egg, choose a species, then tap a zone: crevice (safe), shallows (most food), surf (rich but rough).",
+  "Feed with 🌿 or 🍖 as much as you like — but too much food blooms and steals oxygen at night.",
+  "Swipe to stir water · tap rocks and litter for 🐚 · drag from one of your animals to another to pair them · tap the gull together.",
+];
+function tip(i) { const done = +(ls.get("tk-tip") || 0); if (i !== done) return; const b = $("tip"); b.querySelector("span").textContent = TIPS[i]; b.hidden = false; b.dataset.i = i; }
+$("tipOk").addEventListener("click", () => { const i = +$("tip").dataset.i; ls.set("tk-tip", String(i + 1)); $("tip").hidden = true; if (i + 1 < TIPS.length) setTimeout(() => tip(i + 1), 400); });
 
 /* ---------- input ---------- */
-const HINTS = {
-  rel: sp => "Tap the pool to release a " + SPEC[sp].n + ". It lands " + (LEAD / 10) + " s later — on every screen at the same tick.",
-  food: () => "Tap to drop food. When two players' creatures reach the same food, a seeded coin flip decides.",
-  ping: () => "Tap to ping. Everyone sees the ripple, and the panel shows the server round trip.",
+const HINT = {
+  look: "Tap an animal to see its genes. Swipe to stir; tap rocks, litter and gulls any time.",
+  egg: "Tap where the egg case should land. It hatches 3 animals in 10 s.",
+  flakes: "Algae flakes feed snails and shrimp. Watch the bloom meter.",
+  bits: "Meat bits feed shrimp, crabs and sculpins. Watch the bloom meter.",
+  call: "Your nearby animals swim to where you tap.",
 };
-function setMode(m) { curMode = m; document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m))); $("hint").textContent = HINTS[m](curSp); }
-document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-document.querySelectorAll(".sp button").forEach(b => b.addEventListener("click", () => {
-  curSp = +b.dataset.sp; document.querySelectorAll(".sp button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  if (curMode !== "rel") setMode("rel"); else $("hint").textContent = HINTS[curMode](curSp);
-}));
+function setTool(t) { tool = t; document.querySelectorAll("#tools button[data-tool]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tool === t))); $("hint").textContent = HINT[t]; renderTop(); }
+document.querySelectorAll("#tools button[data-tool]").forEach(b => b.addEventListener("click", () => setTool(b.dataset.tool)));
+$("buyBtn").addEventListener("click", () => { if (act({ t: "buy" })) toast("Buying an egg case…"); });
 function worldPt(ev) { const r = cv.getBoundingClientRect(); return { x: clamp((ev.clientX - r.left) / r.width * W, 0, W), y: clamp((ev.clientY - r.top) / r.height * H, 0, H) }; }
+function animalAt(x, y, own) {
+  let best = null, bd = 12 * 12; const mi = meIdx();
+  for (const a of S.an) { if (own && a.o !== mi) continue; const d = (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y); if (d < bd) { bd = d; best = a; } }
+  return best;
+}
+let drag = null;
 cv.addEventListener("pointerdown", ev => {
-  const p = worldPt(ev);
-  fx.push({ k: "splash", x: p.x, y: p.y, t0: performance.now() });
-  if (curMode === "ping") ping(p.x, p.y); else sendAction(curMode, p.x, p.y);
+  cv.setPointerCapture(ev.pointerId);
+  const p = worldPt(ev), own = animalAt(p.x, p.y, true);
+  drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y, moved: false, from: own, mate: false };
 });
-cv.addEventListener("pointermove", ev => { cursor = worldPt(ev); presence(false); });
+cv.addEventListener("pointermove", ev => {
+  const p = worldPt(ev); cursor = p; presence(false);
+  if (!drag) return;
+  drag.x1 = p.x; drag.y1 = p.y;
+  const dx = p.x - drag.x0, dy = p.y - drag.y0;
+  if (dx * dx + dy * dy > 64) drag.moved = true;
+  if (drag.moved && drag.from) { const to = animalAt(p.x, p.y, true); drag.mate = !!(to && to !== drag.from && to.s === drag.from.s); }
+});
+cv.addEventListener("pointerup", ev => {
+  if (!drag) return; const d = drag; drag = null;
+  if (d.moved) {
+    if (d.from) { const to = animalAt(d.x1, d.y1, true); if (to && to !== d.from && to.s === d.from.s) { act({ t: "mate", a: d.from.id, b: to.id }); return; } if (to && to !== d.from) { toast("Pairs must be the same species"); return; } }
+    act({ t: "stir", x1: Math.round(d.x0), y1: Math.round(d.y0), x2: Math.round(d.x1), y2: Math.round(d.y1) }); maybeTip(2); return;
+  }
+  tap(d.x0, d.y0);
+});
 cv.addEventListener("pointerleave", () => { cursor = null; presence(true); });
-$("resetBtn").addEventListener("click", resetPool);
+cv.addEventListener("pointercancel", () => { drag = null; });
+function tap(x, y) {
+  fx.push({ k: "ring", x, y, t0: performance.now(), c: "rgba(255,255,255,0.6)" });
+  const G = S.gull;
+  if (G && (G.x - x) * (G.x - x) + (G.y - 10 - y) * (G.y - 10 - y) < 26 * 26) { act({ t: "shoo" }); return; }
+  for (const d of S.debris) if ((d.x - x) * (d.x - x) + (d.y - y) * (d.y - y) < 11 * 11) { act({ t: "clear", id: d.id }); return; }
+  const RK = rockLayout(S.seed | 0);
+  for (let i = 0; i < RK.length; i++) { const r = RK[i]; if ((r.x - x) * (r.x - x) + (r.y - y) * (r.y - y) < (r.r + 2) * (r.r + 2)) {
+    if (S.rocks[i] > S.tick) { if (tool === "look") toast("This rock is settling — ready in " + fmtTicks(S.rocks[i] - S.tick)); else break; return; }
+    act({ t: "flip", i }); return; } }
+  const p = me();
+  if (tool === "look") { const a = animalAt(x, y, false); selected = a ? a.id : 0; renderCard(); return; }
+  if (tool === "egg") {
+    if (!p) { openFounders(); return; }
+    if (p.cases <= 0) { toast("No egg cases — next at low tide (" + fmtTicks(ticksToLowTide(S.tick)) + ") or buy one with 🐚"); return; }
+    if (act({ t: "egg", x: Math.round(x), y: Math.round(y), s: eggSp })) maybeTip(1);
+    return;
+  }
+  if (tool === "flakes" || tool === "bits") { if (act({ t: "feed", x: Math.round(x), y: Math.round(y), k: tool === "bits" ? 1 : 0 })) maybeTip(2); return; }
+  if (tool === "call") { act({ t: "call", x: Math.round(x), y: Math.round(y) }); return; }
+}
+function maybeTip(i) { tip(i); }
+
+/* ---------- modals ---------- */
 function openName() { $("nameInput").value = myName; $("nameModal").hidden = false; setTimeout(() => $("nameInput").focus(), 50); }
-$("nameForm").addEventListener("submit", ev => { ev.preventDefault(); const v = $("nameInput").value.trim(); if (!v) return; $("nameModal").hidden = true; saveName(v); });
+$("nameForm").addEventListener("submit", ev => { ev.preventDefault(); const v = $("nameInput").value.trim(); if (!v) return; $("nameModal").hidden = true; saveName(v); if (hasState && !me() && !joinSent) openFounders(); });
+let pick = [];
+function openFounders() {
+  if (!myName) { openName(); return; }
+  if (!$("nameModal").hidden || !$("foundModal").hidden || joinSent) return;
+  pick = []; const box = $("spGrid"); box.textContent = "";
+  const blurbs = ["Slow grazer with a tough shell. Safest in the crevice.", "Fast grazer and scavenger. Breeds in threes; sculpins hunt it.", "Hunts snails and eats meat bits. Long-lived.", "Hunts shrimp. Fast, but needs plenty of oxygen."];
+  SPEC.forEach((sp, i) => {
+    const b = el("button", "spCard"); b.type = "button"; b.append(el("span", "em", sp.e), el("b", null, sp.n), el("small", null, blurbs[i]));
+    b.addEventListener("click", () => { const j = pick.indexOf(i); if (j >= 0) pick.splice(j, 1); else { if (pick.length === 2) pick.shift(); pick.push(i); } box.querySelectorAll(".spCard").forEach((x, k) => x.setAttribute("aria-pressed", String(pick.indexOf(k) >= 0))); $("foundBtn").disabled = pick.length !== 2; });
+    box.append(b);
+  });
+  $("foundBtn").disabled = true; $("foundModal").hidden = false;
+}
+$("foundForm").addEventListener("submit", ev => { ev.preventDefault(); if (pick.length !== 2) return; $("foundModal").hidden = true; eggSp = pick[0]; act({ t: "join", f: pick.slice() }); ls.set("tk-f", pick.join(",")); setTimeout(() => { setTool("egg"); tip(0); }, 1200); });
+$("cardClose").addEventListener("click", () => { selected = 0; renderCard(); });
+$("hatch").addEventListener("click", () => $("hatch").hidden = true);
+$("resetBtn").addEventListener("click", async () => {
+  if (performance.now() - resetArm > 3000) { resetArm = performance.now(); $("resetBtn").textContent = "Tap again to reset"; setTimeout(() => $("resetBtn").textContent = "Reset pool", 3000); return; }
+  resetArm = 0; $("resetBtn").textContent = "Reset pool";
+  const N = genesis((Math.random() * 4294967296) | 0, (S.epoch || 0) + 1); addLog(N, "{0} reset the pool", [myKey]);
+  const d = pack(N), z = await gz(JSON.stringify(d));
+  await R.log.remove().catch(() => {}); await R.inbox.remove().catch(() => {});
+  await R.save.set({ z, tick: 0, seq: 0, wall: serverNow(), kTab: "reset", epoch: N.epoch, n: 0 });
+  await R.epoch.set(N.epoch);
+  toast("Pool reset");
+});
 window.addEventListener("resize", resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe($("poolWrap"));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && isKeeper && othersHere()) release();
-  if (!document.hidden) presence(true);
-});
+document.addEventListener("visibilitychange", () => { if (document.hidden && isKeeper && othersHere()) release(); if (!document.hidden) presence(true); });
 
 /* ---------- boot ---------- */
 async function boot() {
   if (!window.firebase || !firebase.initializeApp) { mode = "failed"; renderAll(); return; }
-  try {
-    firebase.initializeApp(FIREBASE_CONFIG);
-    rdb = firebase.database();
-  } catch (e) { mode = "failed"; renderAll(); return; }
+  try { firebase.initializeApp(FIREBASE_CONFIG); rdb = firebase.database(); } catch (e) { mode = "failed"; renderAll(); return; }
   try { const cred = await firebase.auth().signInAnonymously(); uid = cred.user.uid; authOk = true; }
   catch (e) { authErr = e && e.code ? String(e.code).replace("auth/", "") : "error"; uid = ls.get("tk-dev") || ("d" + Math.random().toString(36).slice(2, 12)); ls.set("tk-dev", uid); }
   myKey = "u:" + uid;
   const base = rdb.ref(ROOT);
-  R.state = base.child("state"); R.keeper = base.child("keeper"); R.actions = base.child("actions");
-  R.presence = base.child("presence"); R.players = base.child("players"); R.pings = base.child("pings");
-  R.me = R.presence.child(myTab);
+  for (const k of ["save", "beat", "keeper", "log", "inbox", "pres", "players", "epoch"]) R[k] = base.child(k);
+  R.me = R.pres.child(myTab);
   rdb.ref(".info/serverTimeOffset").on("value", s => { offset = s.val() || 0; });
   rdb.ref(".info/connected").on("value", s => {
     online = !!s.val();
     if (online) { R.me.onDisconnect().remove(); presence(true); if (isKeeper) R.keeper.onDisconnect().remove(); }
-    renderRole(); renderProof();
+    renderTop();
   });
-  R.state.on("value", onState, e => toast("Can't read the pool (" + (e && e.code) + ")"));
-  R.keeper.on("value", s => {
-    keeperDoc = s.val();
-    if (!keeperDoc && !isKeeper && !(document.hidden && othersHere())) setTimeout(tryLease, 50 + Math.random() * 250);
-  });
-  R.actions.on("child_added", s => onAction(s.key, s.val()));
-  R.presence.on("value", s => { peers = s.val() || {}; renderPlayers(); });
-  R.players.on("value", s => { players = s.val() || {}; renderPlayers(); renderBoard(); renderLog(); });
-  R.pings.orderByChild("t").startAt(serverNow() - 3000).on("child_added", s => {
-    const d = s.val() || {}; if (!Number.isFinite(d.x) || !Number.isFinite(d.y)) return;
-    fx.push({ k: "ping", x: clamp(d.x, 0, W), y: clamp(d.y, 0, H), c: colorOf(typeof d.k === "string" ? d.k : "?"), t0: performance.now() });
-  });
+  R.log.on("child_added", onLog);
+  R.beat.on("value", onBeat);
+  R.keeper.on("value", s => { keeperDoc = s.val(); count(keeperDoc); if (!keeperDoc && !isKeeper && !catching && !(document.hidden && othersHere())) setTimeout(tryLease, 50 + Math.random() * 250); });
+  R.pres.on("value", s => { peers = s.val() || {}; count(peers); });
+  R.players.on("value", s => { players = s.val() || {}; count(players); boardSig = logSig = ""; renderBoard(); renderLog(); });
+  R.epoch.on("value", s => { const ep = s.val(); count(ep); if (ep != null && hasState && ep !== S.epoch) { logMap.clear(); if (isKeeper) { loadSave().then(sv => { if (sv) { S = unpack(sv.d); S.kKey = myKey; kSeq = S.seq; lastAt = S.tick; baseTick = S.tick; baseTime = performance.now(); renderAll(); } }); } else resync("the pool was reset"); } });
   mode = "live";
+  const sv = await loadSave();
+  if (sv && !isKeeper) { S = unpack(sv.d); hasState = true; await fetchLogAfter(S.seq); }
   if (myName) saveName(myName); else openName();
   renderAll();
   setTimeout(tryLease, 600);
+  setTimeout(() => { if (mode === "live" && myName && !me() && $("foundModal").hidden) openFounders(); }, 2500);
 }
 setInterval(leaseTick, 500);
+setInterval(flush, 250);
 setInterval(() => { if (document.hidden) simLoop(); }, 250);
-setInterval(() => { renderHud(); renderBoard(); renderLog(); renderProof(); renderRole(); renderVeil(); }, 500);
-resize(); setMode("rel"); renderAll(); requestAnimationFrame(frame); boot();
+setInterval(() => { renderAll(); }, 500);
+resize(); setTool("look"); renderAll(); requestAnimationFrame(frame); boot();
 
 </script>
 </body>
